@@ -1,0 +1,7 @@
+{
+  "name": "unianest-ped",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
