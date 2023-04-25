@@ -25,3 +25,31 @@
 #container a {
   text-decoration: none;
 }
+.start-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-top: 150px;
+}
+.fade-out {
+  animation: fadeOut 1s forwards;
+}
+.fade-out-text {
+  animation: fadeOut 2s forwards;
+}
+.logo-init {
+  width: clamp(120px, 30%, 150px);
+
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

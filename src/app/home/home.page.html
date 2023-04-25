@@ -1,20 +1,11 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="start-page">
+    <img [hidden]="!fadeOut" [class.fade-out]="fadeOut" class="logo-init" src="../../assets/icons/logo.png" alt="logo">
+    <p [hidden]="!fadeOutText" [class.fade-out-text]="fadeOutText">
+      UNIANEST-PED
+    </p>
+    <small [hidden]="!fadeOutText" [class.fade-out-text]="fadeOutText">
+      PPGMED - UNIRIO
+    </small>
   </div>
 </ion-content>

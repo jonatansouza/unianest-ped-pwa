@@ -1,0 +1,10 @@
+<ion-content [fullscreen]="true">
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Categorias</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let item of categories" [routerLink]="'/categorias/' + item.id">
+      <ion-label>{{item.value}}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

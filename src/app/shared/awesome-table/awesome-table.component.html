@@ -1,0 +1,10 @@
+<div class="awsome-table-container">
+  <div class="awesome-table-header">
+    <span *ngFor="let head of header" [innerHTML]="head"></span>
+  </div>
+  <div class="awesome-table-body">
+    <div class="awesome-table-body-row" *ngFor="let item of data">
+      <span style="text-align: left;" *ngFor="let el of item" [innerHTML]="el"></span>
+    </div>
+  </div>
+</div>

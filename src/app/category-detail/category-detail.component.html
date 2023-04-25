@@ -1,0 +1,18 @@
+
+<ion-toolbar>
+  <ion-buttons slot="start">
+    <ion-button routerLink="/categorias">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </ion-button>
+  </ion-buttons>
+  <ion-title>{{name}}</ion-title>
+</ion-toolbar>
+<ion-content>
+  <div style="padding: 8px; margin-top: 16px;">
+    <app-awesome-table [datatable]="datatable" *ngIf="datatable?.length"></app-awesome-table>
+    <div class="category-footnote">
+      <small [innerHTML]="footnote" *ngFor="let footnote of footnotes"></small>
+    </div>
+  </div>
+</ion-content>
+
