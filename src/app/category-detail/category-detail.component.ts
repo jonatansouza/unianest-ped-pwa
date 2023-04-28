@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { UNIANEST_CATEGORIES } from '../unianest.constants';
+import { UNIANEST_CATEGORIES, UNIANEST_ITEMS } from '../unianest.constants';
 
 @Component({
   selector: 'app-category-detail',
@@ -9,24 +9,38 @@ import { UNIANEST_CATEGORIES } from '../unianest.constants';
 })
 export class CategoryDetailComponent  implements OnInit {
   name = '';
-  datatable: string[][] = [];
-  footnotes: string[] = [];
+  items: {
+    id: string,
+    datatable: string[][];
+    footnotes: string[];
+  }[] | undefined = [];
+
   constructor(private route: ActivatedRoute) {
     this.route.params
     .subscribe(param => {
       const item = UNIANEST_CATEGORIES.find(e => e.id===Number(param['id']))
-      if(!item) {
-        this.datatable = [];
-        this.footnotes = [];
-        this.name = '';
+      if(!item || !item.items) {
+        this.items?.forEach(e => {
+          e.datatable = [];
+          e.footnotes = [];
+        })
+        this.name = item?.value || '';
         return;
       }
-      this.datatable = item.datatable || [];
-      this.footnotes = item.footnotes || [];
+      item.items.forEach(id => {
+        const i = UNIANEST_ITEMS.find(e => e.id === id);
+        if(i) {
+          this.items?.push(i);
+        }
+      })
       this.name = item.value;
     })
   }
 
   ngOnInit() {}
 
+  shoudSkip(item: string) {
+    const skipItems = ['Jejum'];
+    return skipItems.includes(item) ? '' : item
+  }
 }

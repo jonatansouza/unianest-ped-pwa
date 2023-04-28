@@ -9,9 +9,13 @@
 </ion-toolbar>
 <ion-content>
   <div style="padding: 8px; margin-top: 16px;">
-    <app-awesome-table [datatable]="datatable" *ngIf="datatable?.length"></app-awesome-table>
-    <div class="category-footnote">
-      <small [innerHTML]="footnote" *ngFor="let footnote of footnotes"></small>
+    <div *ngFor="let item of items">
+      <h4>{{shoudSkip(item.id)}}</h4>
+      <app-awesome-table [datatable]="item.datatable" *ngIf="item.datatable?.length"></app-awesome-table>
+      <div class="category-footnote">
+        <small [innerHTML]="footnote" *ngFor="let footnote of item.footnotes"></small>
+      </div>
+      <hr>
     </div>
   </div>
 </ion-content>

@@ -3,6 +3,8 @@
   flex-direction: column;
   span {
     padding: 0 8px;
+    width: clamp(100px, 150px, 200px);
+    font-size: 0.9rem;
   }
   .awesome-table-header {
     padding: 12px 0;
