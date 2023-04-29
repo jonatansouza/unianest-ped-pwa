@@ -4,11 +4,14 @@ import { RouteReuseStrategy } from '@angular/router';
 
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CategoriesComponent } from './categories/categories.component';
 import { CategoryDetailComponent } from './category-detail/category-detail.component';
+import { DataReferenceComponent } from './data-reference/data-reference.component';
 import { HomePage } from './home/home.page';
 import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.component';
 
@@ -19,11 +22,13 @@ import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.comp
     CategoriesComponent,
     CategoryDetailComponent,
     AwesomeTableComponent,
+    DataReferenceComponent
   ],
   imports: [
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
+    FormsModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: !isDevMode(),
       // Register the ServiceWorker as soon as the application is stable
@@ -31,7 +36,7 @@ import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.comp
       registrationStrategy: 'registerWhenStable:30000',
     }),
   ],
-  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy },  { provide: LocationStrategy, useClass: HashLocationStrategy },],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

@@ -1,0 +1,16 @@
+<ion-content>
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Dados da criança</ion-label>
+    </ion-list-header>
+    <ion-item>
+      <ion-input [(ngModel)]="service.age" type="tel" label="Idade (anos)*" labelPlacement="floating" placeholder="Ex. 6"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input [(ngModel)]="service.weight" type="tel" label="Peso (kg)*" labelPlacement="floating" placeholder="Ex. 30"></ion-input>
+    </ion-item>
+  </ion-list>
+  <div style="display: flex; justify-content: center; margin-top: 24px;">
+    <ion-button fill="outline">Confirmar</ion-button>
+  </div>
+</ion-content>

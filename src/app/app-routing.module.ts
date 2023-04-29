@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { CategoriesComponent } from './categories/categories.component';
 import { CategoryDetailComponent } from './category-detail/category-detail.component';
+import { DataReferenceComponent } from './data-reference/data-reference.component';
 import { HomePage } from './home/home.page';
 
 const routes: Routes = [
@@ -16,7 +17,12 @@ const routes: Routes = [
   {
     path: 'categorias/:id',
     component: CategoryDetailComponent
-  }
+  },
+  {
+    path: 'dados',
+    component: DataReferenceComponent
+  },
+
 ];
 
 @NgModule({

@@ -30,7 +30,7 @@
   flex-direction: column;
   align-items: center;
   height: 100%;
-  padding-top: 150px;
+  padding-top: 160px;
 }
 .fade-out {
   animation: fadeOut 1s forwards;
@@ -46,7 +46,7 @@
 @keyframes fadeOut {
   0% {
     opacity: 0;
-    transform: translateX(-20px);
+    transform: translateX(-25px);
   }
   100% {
     opacity: 1;
