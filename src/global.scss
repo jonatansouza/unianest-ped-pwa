@@ -27,6 +27,26 @@
 
 html, body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f5f5f5;
+  background: #c4c4c4;
   color: black;
+  margin: 0;
+  padding: 0;
+}
+ion-content {
+  --backgroud: #c4c4c4;
+}
+html {
+  display: flex;
+  justify-content: center;
+}
+body {
+  max-width: 780px;
+}
+.fc {
+  display: flex;
+  justify-content: center;
+}
+.fe {
+  display: flex;
+  justify-content: flex-end;
 }

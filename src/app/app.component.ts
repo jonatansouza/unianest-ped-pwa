@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, isDevMode } from '@angular/core';
 import { SwUpdate } from '@angular/service-worker';
 import { AlertController } from '@ionic/angular';
 
@@ -8,8 +8,11 @@ import { AlertController } from '@ionic/angular';
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent implements OnInit {
-  constructor(private swUpdate: SwUpdate, private alertCtrl: AlertController) {}
+  constructor(private swUpdate: SwUpdate, private alertCtrl: AlertController) {
+    this.swUpdate.checkForUpdate();
+  }
   async ngOnInit() {
+    console.log(`IsDevMode: ${isDevMode()}`)
     if (this.swUpdate.isEnabled) {
       this.swUpdate.versionUpdates.subscribe(async (event) => {
         const alert = await this.showUpdateAlert();

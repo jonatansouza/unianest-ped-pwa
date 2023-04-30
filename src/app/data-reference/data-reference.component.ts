@@ -11,13 +11,4 @@ export class DataReferenceComponent  implements OnInit {
   constructor(public service: ReferenceDateCalculatorService) { }
 
   ngOnInit() {}
-
-  get ageError() {
-    return this.service.ageError
-  }
-
-  get weightError() {
-    return this.service.weightError
-  }
-
 }
