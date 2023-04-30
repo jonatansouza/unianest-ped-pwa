@@ -14,9 +14,8 @@ export class AppComponent implements OnInit {
   async ngOnInit() {
     console.log(`IsDevMode: ${isDevMode()}`)
     if (this.swUpdate.isEnabled) {
-      this.swUpdate.versionUpdates.subscribe(async (event) => {
-        const alert = await this.showUpdateAlert();
-        await alert.present();
+      this.swUpdate.versionUpdates.subscribe(() => {
+        this.showUpdateAlert();
       });
 
       // Force the check for an update
@@ -41,7 +40,6 @@ export class AppComponent implements OnInit {
         },
       ],
     });
-
-    return alert;
+    await alert.present();
   }
 }
