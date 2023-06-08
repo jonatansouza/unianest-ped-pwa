@@ -25,8 +25,7 @@ export class AppComponent implements OnInit {
 
   async showUpdateAlert() {
     const alert = await this.alertCtrl.create({
-      header: 'Uma nova versão disponível',
-      message: 'Gostaria de atualizar?',
+      message: 'Uma nova versão disponível, Gostaria de atualizar?',
       buttons: [
         {
           text: 'Cancelar',
