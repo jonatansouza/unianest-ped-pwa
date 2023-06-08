@@ -14,7 +14,6 @@ export class CategoriesComponent  implements OnInit {
   ngOnInit() {}
 
   nav(id: number) {
-    console.log('x')
     this.navCtrl.navigateForward(['categorias/' + id])
   }
 

@@ -1,0 +1,24 @@
+<div class="unianest-item-group">
+  <div class="unianest-item-group-card" (click)="toggle()">
+    <span class="unianest-item-group-card-avatar">
+      <img [src]="'../../../assets/images/' + (category?.icon || 'seringue.png')" alt="">
+    </span>
+    <span class="unianest-item-group-card-title">
+      <span>
+        {{category?.value}}
+      </span>
+    </span>
+    <span *ngIf="category?.subCategories?.length" class="unianest-item-group-card-chevron">
+      <ion-icon [name]="isOpen ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+    </span>
+  </div>
+  <div [hidden]="!isOpen" class="unianest-item-group-subcategory" *ngFor="let item of category?.subCategories || []">
+    <ion-list style="margin-left: 12px">
+      <ion-item (click)="subCategoryClicked(item.id)">
+        <span style="font-size: 0.8rem">
+          {{item?.value}}
+        </span>
+      </ion-item>
+    </ion-list>
+  </div>
+</div>

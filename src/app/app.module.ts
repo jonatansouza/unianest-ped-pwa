@@ -14,6 +14,7 @@ import { CategoryDetailComponent } from './category-detail/category-detail.compo
 import { DataReferenceComponent } from './data-reference/data-reference.component';
 import { HomePage } from './home/home.page';
 import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.component';
+import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianest-item-group.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.comp
     CategoriesComponent,
     CategoryDetailComponent,
     AwesomeTableComponent,
-    DataReferenceComponent
+    DataReferenceComponent,
+    UnianestItemGroupComponent
   ],
   imports: [
     BrowserModule,

@@ -1,42 +1,82 @@
-export const UNIANEST_CATEGORIES = [
+export interface IUnianestCategory {
+  id: number,
+  value: string,
+  items?: string[],
+  icon?: string,
+  subCategories?: IUnianestCategory[]
+}
+
+export interface IUnianestItems {
+    id: string,
+    datatable: string[][];
+    footnotes: string[];
+}
+
+export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
   {
     id: 1,
     value: 'Jejum',
-    items: [
-      'Jejum'
-    ]
+    icon: 'jejum.png',
+    items: ['Jejum'],
   },
   {
     id: 2,
+    icon: 'medicine.png',
     value: 'Pré-medicação',
   },
   {
     id: 3,
     value: 'Sinais Vitais',
+    icon: 'heart.png'
   },
   {
     id: 4,
     value: 'Via Aérea',
-    items: [
-      'Tubo Orotraqueal',
-      'Máscara Laríngea'
-    ]
+    icon: 'lungs.png',
+    items: ['Tubo Orotraqueal', 'Máscara Laríngea'],
   },
   {
     id: 5,
     value: 'Reposição Volêmica',
+    icon: 'repo.png'
   },
   {
     id: 6,
     value: 'Drogas',
+    icon: 'drugs.png',
+    subCategories: [
+      {
+        id: 8,
+        value: 'Hipnóticos',
+        items: ['Hipnóticos'],
+      },
+      { id: 9, value: 'Opióides', items: [] },
+      {
+        id: 10,
+        value: 'Bloqueadores Neuromusculares',
+        items: ['BNM', 'Reversão'],
+      },
+      {
+        id: 11,
+        value: 'Anestésicos Inalatórios',
+        items: ['Anestésico Inalatório (CAM)'],
+      },
+      { id: 12, value: 'Anestésicos Locais', items: ['Anestésicos Locais'] },
+      { id: 13, value: 'Antibióticos', items: ['Antibióticos'] },
+      { id: 14, value: 'Analgésicos', items: [] },
+      { id: 15, value: 'Antieméticos', items: ['Antieméticos'] },
+      { id: 16, value: 'Drogas Vasoativas', items: [] },
+      { id: 17, value: 'Outros', items: [] },
+    ],
   },
   {
     id: 7,
+    icon: 'lung-heart.png',
     value: 'Reanimação Cardiopulmonar (RCP)',
-  }
-]
+  },
+];
 
-export const UNIANEST_ITEMS = [
+export const UNIANEST_ITEMS: IUnianestItems[] = [
   {
     id: 'Jejum',
     datatable: [
@@ -51,24 +91,22 @@ export const UNIANEST_ITEMS = [
       '<sup>1</sup> água, chá, gelatina, café, suco sem resíduo',
       '<sup>2</sup> sem espessantes',
       '<sup>3</sup> líquidos claros + torradas / biscoito água e sal',
-    ]
+    ],
   },
   {
     id: 'Tubo Orotraqueal',
     datatable: [
       ['Idade', 'Tamanho TOT', 'Inserção (cm)*', 'Lâmina'],
-      ['RN',	'3,0/3,5',	'9-10',	'0'],
-      ['1-12 meses', '3,5/4,0',	'10,5-12',	'1'],
+      ['RN', '3,0/3,5', '9-10', '0'],
+      ['1-12 meses', '3,5/4,0', '10,5-12', '1'],
       ['1 ano', '4,0', '12,5-13,5', '1/2'],
-      ['2 anos',	'4,5', '13,5', '2'],
+      ['2 anos', '4,5', '13,5', '2'],
       ['4 anos', '5,0', '14', '2'],
-      ['6 anos' , '5,5', '15', '2/3'],
-      ['10 anos',	'6,5', '17', '3/4'],
-      ['12 anos', '6,5/7,0', '18', '4']
+      ['6 anos', '5,5', '15', '2/3'],
+      ['10 anos', '6,5', '17', '3/4'],
+      ['12 anos', '6,5/7,0', '18', '4'],
     ],
-    footnotes: [
-      '* Posição do TOT no lábio superior',
-    ]
+    footnotes: ['* Posição do TOT no lábio superior'],
   },
   {
     id: 'Máscara Laríngea',
@@ -76,16 +114,101 @@ export const UNIANEST_ITEMS = [
       ['Peso (kg)', 'Tamanho', 'Volume Cuff'],
       ['<5', '1', '4ml'],
       ['>=5 e <10', '1,5', '7ml'],
-      ['>=10 e <20', '2',	'10 ml'],
-      ['>=20 e <30', '2,5',	'14 ml'],
-      ['>=30 e <50', '3',	'20 ml'],
-      ['>=50 e <70', '4',	'30 ml'],
-      ['>=70', '5',	'40 ml'],
+      ['>=10 e <20', '2', '10 ml'],
+      ['>=20 e <30', '2,5', '14 ml'],
+      ['>=30 e <50', '3', '20 ml'],
+      ['>=50 e <70', '4', '30 ml'],
+      ['>=70', '5', '40 ml'],
     ],
     footnotes: [
       '- As medidas aqui indicadas são aproximadas, considerando crianças eutróficas. ',
-      '- A recomendação é que se tenha o TOT do tamanho indicado para o paciente, com e sem cuff, além de um tamanho acima e um abaixo.'
-    ]
-  }
-
-]
+      '- A recomendação é que se tenha o TOT do tamanho indicado para o paciente, com e sem cuff, além de um tamanho acima e um abaixo.',
+    ],
+  },
+  {
+    id: 'Antibióticos',
+    datatable: [
+      ['Antibiótico', 'Dose inicial', 'Dose adicional'],
+      ['Cefazolina', '50mg/kg', '25mg/kg a cada 4h'],
+      ['Amoxicilina+Clavulanato', '25mg/kg', '25mg/kg a cada 3h'],
+      ['Gentamicina', '2,5mg/kg', '-'],
+      ['Clindamicina', '20mg/kg', '-'],
+      ['Metronidazol', '10mg/kg', '-'],
+      ['Vancomicina', '15mg/kg', '-'],
+    ],
+    footnotes: ['- mg/kg quantidade de mg por quilo corporal da criança'],
+  },
+  {
+    id: 'Antieméticos',
+    datatable: [
+      ['Antiemético', 'Dose'],
+      ['Dexametasona', '0,15mg/kg'],
+      ['Ondasetrona', '0,15mg/kg'],
+      ['Droperidol', '0,05mg/kg'],
+    ],
+    footnotes: [
+      '- A dose máxima de Droperidol é 1,25mg. Não sei como colocar isso na fórmula.',
+      '- mg/kg quantidade de mg por quilo corporal da criança',
+    ],
+  },
+  {
+    id: 'BNM',
+    datatable: [
+      ['BNM', 'Dose'],
+      ['Cisatracúrio', 'Dose'],
+      ['Rocurônio', '0,1mg/kg'],
+      ['Vecurônio', '0,15mg/kg'],
+      ['Succinil-Colina', '0,05mg/kg'],
+    ],
+    footnotes: [],
+  },
+  {
+    id: 'Reversão',
+    datatable: [
+      ['Reversão', 'Dose'],
+      ['Neostigmina + Atropina', '0,04mg/kg'],
+      ['Sugamadex', '16mg/kg'],
+    ],
+    footnotes: [],
+  },
+  {
+    id: 'Hipnóticos',
+    datatable: [
+      ['Hipnótico', 'Dose'],
+      ['Propofol', '2mg/kg'],
+      ['Ketamina', '1mg/kg'],
+      ['Etomidato', '0,02mg/kg'],
+      ['Midazilolam', '0,05mg/kg'],
+    ],
+    footnotes: [],
+  },
+  {
+    id: 'Anestésico Inalatório (CAM)',
+    datatable: [
+      ['Idade', 'Sevoflurano', 'Isoflurano', 'Desflurano'],
+      ['< 1 mês', '3,3', '1,6', '9,2'],
+      ['1 a 6 meses', '3,2', '1,9', '9,4'],
+      ['6 a 12 meses', '2,5', '1,8', '9,9'],
+      ['1 a 3 anos', '2,5', '1,6', '8,7'],
+      ['3 a 5 anos', '2,5', '1,6', '8,6'],
+      ['5 a 12 anos', '2,5', '1,6', '8'],
+    ],
+    footnotes: [],
+  },
+  {
+    id: 'Anestésicos Locais',
+    datatable: [
+      [
+        'Anestésico Local',
+        'Concentração',
+        'Com vasoconstrictor',
+        'Sem vasoconstrictor',
+      ],
+      ['Lidocaína', '0,25% a 2%', '5mg/kg', '10mg/kg'],
+      ['Bupivacaína', '0,125% a 0,5%', '2mg/kg', '3mg/kg'],
+      ['Levobupivacaína', '0,125% a 0,5%', '3mg/kg', '4mg/kg'],
+      ['Ropivacaína', '0,1 a 1%', '3mg/kg', '-'],
+    ],
+    footnotes: [],
+  },
+];

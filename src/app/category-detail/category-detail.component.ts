@@ -18,7 +18,15 @@ export class CategoryDetailComponent  implements OnInit {
   constructor(private route: ActivatedRoute) {
     this.route.params
     .subscribe(param => {
-      const item = UNIANEST_CATEGORIES.find(e => e.id===Number(param['id']))
+      let item = UNIANEST_CATEGORIES.find(e => e.id===Number(param['id']))
+
+      if(!item) {
+        const subCategories = UNIANEST_CATEGORIES
+          .find(e => e?.subCategories?.map(i => i.id).includes(Number(param['id'])))?.subCategories;
+
+        item = subCategories?.find(e => e?.id === Number(param['id']))
+      }
+
       if(!item || !item.items) {
         this.items?.forEach(e => {
           e.datatable = [];
@@ -27,6 +35,8 @@ export class CategoryDetailComponent  implements OnInit {
         this.name = item?.value || '';
         return;
       }
+
+      console.log({item})
       item.items.forEach(id => {
         const i = UNIANEST_ITEMS.find(e => e.id === id);
         if(i) {
