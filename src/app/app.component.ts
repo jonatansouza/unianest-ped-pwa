@@ -13,8 +13,17 @@ export class AppComponent implements OnInit {
   }
   async ngOnInit() {
     console.log(`IsDevMode: ${isDevMode()}`)
+    const version = localStorage.getItem('version');
+
+    if(!version || isNaN(Number(version)) || (new Date().getTime() - Number(version)) < 3600000) {
+      console.log('nothing to do!')
+      return;
+    }
+
     if (this.swUpdate.isEnabled) {
-      this.swUpdate.versionUpdates.subscribe(() => {
+      const sub = this.swUpdate.versionUpdates.subscribe(v => {
+        sub.unsubscribe();
+        localStorage.setItem('version', `${new Date().getTime()}`)
         this.showUpdateAlert();
       });
 
