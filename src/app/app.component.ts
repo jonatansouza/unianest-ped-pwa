@@ -15,7 +15,7 @@ export class AppComponent implements OnInit {
     console.log(`IsDevMode: ${isDevMode()}`)
     const version = localStorage.getItem('version');
 
-    if(!version || isNaN(Number(version)) || (new Date().getTime() - Number(version)) < 3600000) {
+    if(!!version && !isNaN(Number(version)) && (new Date().getTime() - Number(version)) < 3600000) {
       console.log('nothing to do!')
       return;
     }
