@@ -1,22 +1,26 @@
-
 <ion-toolbar>
   <ion-buttons slot="start">
     <ion-button routerLink="/categorias">
       <ion-icon name="chevron-back-outline"></ion-icon>
     </ion-button>
   </ion-buttons>
-  <ion-title>{{name}}</ion-title>
+  <ion-title>{{ name }}</ion-title>
 </ion-toolbar>
 <ion-content>
-  <div style="padding: 8px; margin-top: 16px;">
-    <div *ngFor="let item of items">
-      <h4>{{shoudSkip(item.id)}}</h4>
-      <app-awesome-table [datatable]="item.datatable" *ngIf="item.datatable?.length"></app-awesome-table>
+  <div style="padding: 8px; margin-top: 16px">
+    <div *ngFor="let item of items; let idx = index">
+      <h4>{{ shoudSkip(item.id) }}</h4>
+      <app-awesome-table
+        [datatable]="item.datatable"
+        *ngIf="item.datatable?.length"
+      ></app-awesome-table>
       <div class="category-footnote">
-        <small [innerHTML]="footnote" *ngFor="let footnote of item.footnotes"></small>
+        <div
+          [innerHTML]="footnote"
+          *ngFor="let footnote of item.footnotes"
+        ></div>
       </div>
-      <hr>
+      <hr *ngIf="!!items && items.length > 1 && idx < items.length - 1" />
     </div>
   </div>
 </ion-content>
-

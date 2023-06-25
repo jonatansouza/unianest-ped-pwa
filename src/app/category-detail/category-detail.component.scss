@@ -4,14 +4,15 @@
   flex-direction: column;
   gap: 6px;
   padding-bottom: 12px;
-  span {
+  display: flex;
+  flex-direction: column;
+  div {
     font-size: 0.9rem;
-    color: gray;
+    color: #555;
   }
 }
 h4 {
-
 }
 hr {
-  background: gainsboro
+  background: gainsboro;
 }

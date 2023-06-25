@@ -7,50 +7,54 @@ import { UNIANEST_CATEGORIES, UNIANEST_ITEMS } from '../unianest.constants';
   templateUrl: './category-detail.component.html',
   styleUrls: ['./category-detail.component.scss'],
 })
-export class CategoryDetailComponent  implements OnInit {
+export class CategoryDetailComponent implements OnInit {
   name = '';
-  items: {
-    id: string,
-    datatable: string[][];
-    footnotes: string[];
-  }[] | undefined = [];
+  items:
+    | {
+        id: string;
+        datatable: string[][];
+        footnotes: string[];
+      }[]
+    | undefined = [];
 
   constructor(private route: ActivatedRoute) {
-    this.route.params
-    .subscribe(param => {
-      let item = UNIANEST_CATEGORIES.find(e => e.id===Number(param['id']))
+    this.route.params.subscribe((param) => {
+      this.name = '';
+      this.items = [];
+      let item = UNIANEST_CATEGORIES.find((e) => e.id === Number(param['id']));
 
-      if(!item) {
-        const subCategories = UNIANEST_CATEGORIES
-          .find(e => e?.subCategories?.map(i => i.id).includes(Number(param['id'])))?.subCategories;
+      if (!item) {
+        const subCategories = UNIANEST_CATEGORIES.find((e) =>
+          e?.subCategories?.map((i) => i.id).includes(Number(param['id']))
+        )?.subCategories;
 
-        item = subCategories?.find(e => e?.id === Number(param['id']))
+        item = subCategories?.find((e) => e?.id === Number(param['id']));
       }
 
-      if(!item || !item.items) {
-        this.items?.forEach(e => {
+      if (!item || !item.items) {
+        this.items?.forEach((e) => {
           e.datatable = [];
           e.footnotes = [];
-        })
+        });
         this.name = item?.value || '';
         return;
       }
 
-      console.log({item})
-      item.items.forEach(id => {
-        const i = UNIANEST_ITEMS.find(e => e.id === id);
-        if(i) {
+      console.log({ item });
+      item.items.forEach((id) => {
+        const i = UNIANEST_ITEMS.find((e) => e.id === id);
+        if (i) {
           this.items?.push(i);
         }
-      })
+      });
       this.name = item.value;
-    })
+    });
   }
 
   ngOnInit() {}
 
   shoudSkip(item: string) {
     const skipItems = ['Jejum'];
-    return skipItems.includes(item) ? '' : item
+    return skipItems.includes(item) ? '' : item;
   }
 }

@@ -15,6 +15,12 @@
     justify-content: space-between;
     color: white;
     font-weight: bold;
+    span {
+      text-align: left;
+    }
+    span:last-child {
+      text-align: right;
+    }
   }
   .awesome-table-body {
     color: black;
@@ -27,12 +33,24 @@
     overflow: scroll;
     .awesome-table-body-row {
       display: flex;
+      align-items: center;
       padding: 8px 0;
       justify-content: space-between;
       border-bottom: 1px solid black;
+      span {
+        flex: 1;
+        flex-shrink: 1;
+        text-align: left;
+      }
+      span:last-child {
+        text-align: right;
+      }
+      span.text-align-right {
+        text-align: right !important;
+      }
     }
     .awesome-table-body-row:nth-child(even) {
-      background-color: #E8f2f8;
+      background-color: #e8f2f8;
     }
 
     .awesome-table-body-row:nth-child(odd) {

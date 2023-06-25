@@ -4,7 +4,7 @@
   </div>
   <div class="awesome-table-body">
     <div class="awesome-table-body-row" *ngFor="let item of data">
-      <span style="text-align: left;" *ngFor="let el of item" [innerHTML]="el"></span>
+      <span *ngFor="let el of item" [innerHTML]="el"></span>
     </div>
   </div>
 </div>

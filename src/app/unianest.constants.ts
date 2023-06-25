@@ -1,15 +1,15 @@
 export interface IUnianestCategory {
-  id: number,
-  value: string,
-  items?: string[],
-  icon?: string,
-  subCategories?: IUnianestCategory[]
+  id: number;
+  value: string;
+  items?: string[];
+  icon?: string;
+  subCategories?: IUnianestCategory[];
 }
 
 export interface IUnianestItems {
-    id: string,
-    datatable: string[][];
-    footnotes: string[];
+  id: string;
+  datatable: string[][];
+  footnotes: string[];
 }
 
 export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
@@ -27,7 +27,7 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
   {
     id: 3,
     value: 'Sinais Vitais',
-    icon: 'heart.png'
+    icon: 'heart.png',
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
   {
     id: 5,
     value: 'Reposição Volêmica',
-    icon: 'repo.png'
+    icon: 'repo.png',
   },
   {
     id: 6,
@@ -129,8 +129,8 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Antibióticos',
     datatable: [
       ['Antibiótico', 'Dose inicial', 'Dose adicional'],
-      ['Cefazolina', '50mg/kg', '25mg/kg a cada 4h'],
-      ['Amoxicilina+Clavulanato', '25mg/kg', '25mg/kg a cada 3h'],
+      ['Cefazolina', '50mg/kg', '25mg/kg<br/>a cada 4h'],
+      ['Amoxicilina<br/>+Clavulanato', '25mg/kg', '25mg/kg<br/>a cada 3h'],
       ['Gentamicina', '2,5mg/kg', '-'],
       ['Clindamicina', '20mg/kg', '-'],
       ['Metronidazol', '10mg/kg', '-'],
@@ -166,7 +166,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Reversão',
     datatable: [
       ['Reversão', 'Dose'],
-      ['Neostigmina + Atropina', '0,04mg/kg'],
+      ['Neostigmina<br/>+ Atropina', '0,04mg/kg'],
       ['Sugamadex', '16mg/kg'],
     ],
     footnotes: [],
@@ -198,17 +198,35 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
   {
     id: 'Anestésicos Locais',
     datatable: [
+      ['Anestésico Local', '', '', 'Concentração'],
       [
-        'Anestésico Local',
-        'Concentração',
-        'Com vasoconstrictor',
-        'Sem vasoconstrictor',
+        'Lidocaína',
+        '0,25%<br/>a 2%',
+        '<span class="primary">5mg/kg</span>',
+        '<span class="warning">10mg/kg</span>',
       ],
-      ['Lidocaína', '0,25% a 2%', '5mg/kg', '10mg/kg'],
-      ['Bupivacaína', '0,125% a 0,5%', '2mg/kg', '3mg/kg'],
-      ['Levobupivacaína', '0,125% a 0,5%', '3mg/kg', '4mg/kg'],
-      ['Ropivacaína', '0,1 a 1%', '3mg/kg', '-'],
+      [
+        'Bupivacaína',
+        '0,125%<br/>a 0,5%',
+        '<span class="primary">2mg/kg</span>',
+        '<span class="warning">3mg/kg</span>',
+      ],
+      [
+        '<small>Levobupivacaína</small>',
+        '0,125%<br/>a 0,5%',
+        '<span class="primary">3mg/kg</span>',
+        '<span class="warning">4mg/kg</span>',
+      ],
+      [
+        'Ropivacaína',
+        '0,1%<br/>a 1%',
+        '<span class="primary">3mg/kg</span>',
+        '<span class="warning">-</span>',
+      ],
     ],
-    footnotes: [],
+    footnotes: [
+      '<div class="primary-square">Com Vasoconstrictor</div>',
+      '<div class="warning-square">Sem Vasoconstrictor</div>',
+    ],
   },
 ];
