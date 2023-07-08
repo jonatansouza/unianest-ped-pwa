@@ -51,6 +51,14 @@ export class CategoryDetailComponent implements OnInit {
     });
   }
 
+  public toastButtons = [
+    {
+      text: 'Fechar',
+      role: 'cancel',
+      handler: () => {},
+    },
+  ];
+
   ngOnInit() {}
 
   shoudSkip(item: string) {

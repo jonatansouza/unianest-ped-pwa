@@ -1,23 +1,35 @@
 <ion-content>
+  <a class="back-top" *ngIf="backUrl" [routerLink]="[backUrl]"
+    ><ion-icon name="arrow-back-outline"></ion-icon> Voltar</a
+  >
   <ion-card>
     <div class="card-image"></div>
     <ion-card-header>
       <ion-card-title>
-        <span>
-          Dados da criança
-        </span>
+        <span> Dados da criança </span>
       </ion-card-title>
     </ion-card-header>
-  <ion-card-content>
-    <ion-item lines="none">
-      <ion-input [formControl]="service.age" errorText="O valor numérico de 0-12" type="tel" label="Idade (anos)*" labelPlacement="stacked" placeholder="Ex. 6"></ion-input>
-    </ion-item>
-    <ion-item lines="none">
-      <ion-input [formControl]="service.weight" errorText="O valor numérico 0-150" type="tel" label="Peso (kg)*" labelPlacement="stacked" placeholder="Ex. 30"></ion-input>
-    </ion-item>
-  </ion-card-content>
-  <div class="fc">
-    <ion-button [disabled]="!service.age.valid || !service.weight.valid" style="align-self: flex-end"  fill="clear">Confirmar</ion-button>
-  </div>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-input
+          [formControl]="service.age"
+          errorText="O valor numérico de 0-12"
+          type="tel"
+          label="Idade (anos)*"
+          labelPlacement="stacked"
+          placeholder="Ex. 6"
+        ></ion-input>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-input
+          [formControl]="service.weight"
+          errorText="O valor numérico 0-150"
+          type="tel"
+          label="Peso (kg)*"
+          labelPlacement="stacked"
+          placeholder="Ex. 30"
+        ></ion-input>
+      </ion-item>
+    </ion-card-content>
   </ion-card>
 </ion-content>

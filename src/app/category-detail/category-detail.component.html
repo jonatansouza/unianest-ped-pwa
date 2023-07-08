@@ -5,8 +5,22 @@
     </ion-button>
   </ion-buttons>
   <ion-title>{{ name }}</ion-title>
+  <ion-buttons slot="end">
+    <ion-button id="open-toast" fill="clear" size="small">
+      <ion-icon name="information-circle-outline"></ion-icon>
+    </ion-button>
+  </ion-buttons>
 </ion-toolbar>
 <ion-content>
+  <ion-toast
+    trigger="open-toast"
+    color="warning"
+    position="top"
+    message="Para melhor experiência, preencha os dados da criança utilizando o lápis na barra ou acessando `Dados` pelo menu inferior"
+    [duration]="10000"
+    [buttons]="toastButtons"
+  ></ion-toast>
+  <app-data-show></app-data-show>
   <div style="padding: 8px; margin-top: 16px">
     <div *ngFor="let item of items; let idx = index">
       <h4>{{ shoudSkip(item.id) }}</h4>

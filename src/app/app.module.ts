@@ -12,6 +12,7 @@ import { AppComponent } from './app.component';
 import { CategoriesComponent } from './categories/categories.component';
 import { CategoryDetailComponent } from './category-detail/category-detail.component';
 import { DataReferenceComponent } from './data-reference/data-reference.component';
+import { DataShowComponent } from './data-show.component';
 import { HomePage } from './home/home.page';
 import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.component';
 import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianest-item-group.component';
@@ -24,7 +25,8 @@ import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianes
     CategoryDetailComponent,
     AwesomeTableComponent,
     DataReferenceComponent,
-    UnianestItemGroupComponent
+    UnianestItemGroupComponent,
+    DataShowComponent,
   ],
   imports: [
     BrowserModule,
@@ -39,7 +41,10 @@ import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianes
       registrationStrategy: 'registerWhenStable:30000',
     }),
   ],
-  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy },  { provide: LocationStrategy, useClass: HashLocationStrategy },],
+  providers: [
+    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

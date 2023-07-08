@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ReferenceDateCalculatorService } from '../reference-date-calculator.service';
 
 @Component({
@@ -6,9 +7,21 @@ import { ReferenceDateCalculatorService } from '../reference-date-calculator.ser
   templateUrl: './data-reference.component.html',
   styleUrls: ['./data-reference.component.scss'],
 })
-export class DataReferenceComponent  implements OnInit {
+export class DataReferenceComponent implements OnInit {
+  backUrl = '';
+  constructor(
+    public service: ReferenceDateCalculatorService,
+    public route: ActivatedRoute
+  ) {}
 
-  constructor(public service: ReferenceDateCalculatorService) { }
-
-  ngOnInit() {}
+  ngOnInit() {
+    this.route.queryParams.subscribe((params) => {
+      const { backUrl } = params;
+      if (backUrl) {
+        this.backUrl = backUrl;
+      } else {
+        this.backUrl = '';
+      }
+    });
+  }
 }
