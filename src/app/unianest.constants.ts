@@ -10,6 +10,11 @@ export interface IUnianestItems {
   id: string;
   datatable: string[][];
   footnotes: string[];
+  metadata?: {
+    unit?: string;
+    column?: string;
+    method?: string;
+  };
 }
 
 export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
@@ -181,6 +186,11 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Midazilolam', '0,05mg/kg'],
     ],
     footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
   },
   {
     id: 'Anestésico Inalatório (CAM)',

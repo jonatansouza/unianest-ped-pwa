@@ -58,36 +58,19 @@ export class DataShowComponent {
     public router: Router
   ) {}
 
-  get weightStr() {
-    if (!this.service.weight.value) return '';
-    return this.service.weight.value + ' kg';
-  }
-
-  get ageStr() {
-    if (!this.service.age.value) return '';
-
-    if (Number(this.service.age.value) == 1)
-      return this.service.age.value + ' ano';
-
-    if (Number(this.service.age.value) > 0)
-      return this.service.age.value + ' anos';
-
-    return 'menos de 1 ano';
-  }
-
-  get weight() {
-    return this.weightStr || '-';
-  }
-
-  get age() {
-    return this.ageStr || '-';
-  }
-
   get backUrl() {
     return this.router.url;
   }
 
   get dataUrl() {
     return { backUrl: this.backUrl };
+  }
+
+  get age() {
+    return this.service.ageLabel;
+  }
+
+  get weight() {
+    return this.service.weightLabel;
   }
 }

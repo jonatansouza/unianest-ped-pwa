@@ -24,4 +24,8 @@ export class DataReferenceComponent implements OnInit {
       }
     });
   }
+
+  get unit() {
+    return this.service.unitModel.value;
+  }
 }

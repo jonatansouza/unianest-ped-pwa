@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { UNIANEST_CATEGORIES, UNIANEST_ITEMS } from '../unianest.constants';
+import {
+  IUnianestItems,
+  UNIANEST_CATEGORIES,
+  UNIANEST_ITEMS,
+} from '../unianest.constants';
 
 @Component({
   selector: 'app-category-detail',
@@ -9,13 +13,7 @@ import { UNIANEST_CATEGORIES, UNIANEST_ITEMS } from '../unianest.constants';
 })
 export class CategoryDetailComponent implements OnInit {
   name = '';
-  items:
-    | {
-        id: string;
-        datatable: string[][];
-        footnotes: string[];
-      }[]
-    | undefined = [];
+  items: IUnianestItems[] | undefined = [];
 
   constructor(private route: ActivatedRoute) {
     this.route.params.subscribe((param) => {
@@ -45,6 +43,7 @@ export class CategoryDetailComponent implements OnInit {
         const i = UNIANEST_ITEMS.find((e) => e.id === id);
         if (i) {
           this.items?.push(i);
+          console.log(i);
         }
       });
       this.name = item.value;

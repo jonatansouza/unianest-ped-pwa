@@ -21,6 +21,11 @@
     [buttons]="toastButtons"
   ></ion-toast>
   <app-data-show></app-data-show>
+  <app-card-medicine-dosage
+    [categoryId]="name"
+    [item]="item"
+    *ngFor="let item of items; let idx = index"
+  ></app-card-medicine-dosage>
   <div style="padding: 8px; margin-top: 16px">
     <div *ngFor="let item of items; let idx = index">
       <h4>{{ shoudSkip(item.id) }}</h4>

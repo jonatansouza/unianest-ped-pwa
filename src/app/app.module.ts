@@ -15,6 +15,7 @@ import { DataReferenceComponent } from './data-reference/data-reference.componen
 import { DataShowComponent } from './data-show.component';
 import { HomePage } from './home/home.page';
 import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.component';
+import { CardMedicineDosageComponent } from './shared/card-medicine-dosage/card-medicine-dosage.component';
 import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianest-item-group.component';
 
 @NgModule({
@@ -27,6 +28,7 @@ import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianes
     DataReferenceComponent,
     UnianestItemGroupComponent,
     DataShowComponent,
+    CardMedicineDosageComponent,
   ],
   imports: [
     BrowserModule,

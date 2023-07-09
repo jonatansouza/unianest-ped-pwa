@@ -17,3 +17,16 @@ ion-card {
   align-items: center;
   gap: 12px;
 }
+.result-fields-group {
+  margin-top: 24px;
+  display: flex;
+  padding-left: 24px;
+  gap: 36px;
+  align-items: center;
+  .result-fields {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+}

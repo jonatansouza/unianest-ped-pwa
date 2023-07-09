@@ -10,19 +10,31 @@
       </ion-card-title>
     </ion-card-header>
     <ion-card-content>
+      <ion-item>
+        <ion-select
+          [formControl]="service.unitModel"
+          label="Idade em:"
+          labelPlacement="stacked"
+          aria-label="Unidade de medida"
+          value="anos"
+        >
+          <ion-select-option value="meses">meses</ion-select-option>
+          <ion-select-option value="anos">anos</ion-select-option>
+        </ion-select>
+      </ion-item>
       <ion-item lines="none">
         <ion-input
-          [formControl]="service.age"
+          [formControl]="service.ageModel"
           errorText="O valor numérico de 0-12"
           type="tel"
-          label="Idade (anos)*"
+          [label]="'Idade (' + unit + ')*'"
           labelPlacement="stacked"
           placeholder="Ex. 6"
         ></ion-input>
       </ion-item>
       <ion-item lines="none">
         <ion-input
-          [formControl]="service.weight"
+          [formControl]="service.weightModel"
           errorText="O valor numérico 0-150"
           type="tel"
           label="Peso (kg)*"
@@ -30,6 +42,15 @@
           placeholder="Ex. 30"
         ></ion-input>
       </ion-item>
+      <div class="result-fields-group">
+        <div>
+          <img width="48px" src="../../assets/images/reference.png" alt="ref" />
+        </div>
+        <div class="result-fields">
+          <span> Idade: {{ service.ageLabel }} </span>
+          <span> Peso: {{ service.weightLabel }} </span>
+        </div>
+      </div>
     </ion-card-content>
   </ion-card>
 </ion-content>
