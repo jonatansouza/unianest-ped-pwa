@@ -155,26 +155,41 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       '- A dose máxima de Droperidol é 1,25mg. Não sei como colocar isso na fórmula.',
       '- mg/kg quantidade de mg por quilo corporal da criança',
     ],
+    metadata: {
+      unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
   },
   {
     id: 'BNM',
     datatable: [
       ['BNM', 'Dose'],
-      ['Cisatracúrio', 'Dose'],
-      ['Rocurônio', '0,1mg/kg'],
-      ['Vecurônio', '0,15mg/kg'],
-      ['Succinil-Colina', '0,05mg/kg'],
+      ['Cisatracúrio', '0,1mg'],
+      ['Rocurônio', '0,6mg/kg a 1,2mg/kg'],
+      ['Vecurônio', '0,1mg/kg'],
+      ['Succinil-Colina', '1mg/kg a 2mg/kg'],
     ],
     footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
   },
   {
     id: 'Reversão',
     datatable: [
       ['Reversão', 'Dose'],
-      ['Neostigmina<br/>+ Atropina', '0,04mg/kg'],
-      ['Sugamadex', '16mg/kg'],
+      ['Neostigmina<br/>+ Atropina', '0,02mg/kg a 0.04mg/kg'],
+      ['Sugamadex', '2mg/kg a 16mg/kg'],
     ],
     footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
   },
   {
     id: 'Hipnóticos',

@@ -1,12 +1,20 @@
 <ion-card *ngIf="valid">
   <ion-card-content>
     <div class="card-medicine-dosage-header">
-      <span class="card-medicine-dosage-title">Parâmetros para criança</span>
-      <div>Idade: {{ age }}, Peso: {{ weight }}</div>
+      <span class="card-medicine-dosage-title">{{ categoryId }}</span>
+      <span class="card-medicine-dosage-title" style="color: gray">
+        <small> Parâmetros para criança</small></span
+      >
+      <div style="font-weight: bold; color: var(--ion-color-danger)">
+        Idade: {{ age }}, Peso: {{ weight }}
+      </div>
     </div>
     <div class="card-medicine-dosage-content">
       <div *ngFor="let m of medicineDosage">
-        <span class="card-medicine-dosage-content-label">{{ m[0] }}</span>
+        <span
+          class="card-medicine-dosage-content-label"
+          [innerHTML]="m[0]"
+        ></span>
         <span class="card-medicine-dosage-content-value">{{
           calculate(m[1])
         }}</span>

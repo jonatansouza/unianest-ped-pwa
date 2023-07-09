@@ -38,12 +38,10 @@ export class CategoryDetailComponent implements OnInit {
         return;
       }
 
-      console.log({ item });
       item.items.forEach((id) => {
         const i = UNIANEST_ITEMS.find((e) => e.id === id);
         if (i) {
           this.items?.push(i);
-          console.log(i);
         }
       });
       this.name = item.value;

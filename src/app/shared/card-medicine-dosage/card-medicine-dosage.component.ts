@@ -31,13 +31,19 @@ export class CardMedicineDosageComponent {
     return this.item.datatable.slice(1);
   }
 
-  calculate(value: string) {
-    const v = value
-      .replace(this.item?.metadata?.unit || '', '')
-      .replace(',', '.');
+  calculate(values: string) {
+    const items = values.split(' a ');
 
-    const n = v.match(/\d+/g);
-    const parsed = Number(n?.join('.')) * this.service.weight;
-    return parsed + ' mg';
+    return items
+      .map((value) => {
+        const v = value
+          .replace(this.item?.metadata?.unit || '', '')
+          .replace(',', '.');
+
+        const n = v.match(/\d+/g);
+        const parsed = Number(n?.join('.')) * this.service.weight;
+        return parsed.toFixed(2).replace('.', ',') + ' mg';
+      })
+      .join(' a ');
   }
 }
