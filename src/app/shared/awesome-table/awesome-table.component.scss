@@ -1,6 +1,7 @@
-.awsome-table-container {
+.awesome-table-container {
   display: flex;
   flex-direction: column;
+  overflow-x: scroll;
   span {
     padding: 0 8px;
     width: clamp(100px, 150px, 200px);
@@ -63,4 +64,9 @@
       border-bottom-left-radius: 9px;
     }
   }
+}
+.awesome-table-container-extended {
+  @extend .awesome-table-container;
+  min-width: 400px;
+  overflow-x: scroll;
 }

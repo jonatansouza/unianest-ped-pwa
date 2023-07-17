@@ -24,6 +24,10 @@ export class AwesomeTableComponent  implements OnInit {
     return []
   }
 
+  get extendedContainer() {
+    return this.header && this.header.length > 3
+  }
+
   ngOnInit() {}
 
 }

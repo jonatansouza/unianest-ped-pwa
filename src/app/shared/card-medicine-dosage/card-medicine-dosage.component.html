@@ -15,9 +15,7 @@
           class="card-medicine-dosage-content-label"
           [innerHTML]="m[0]"
         ></span>
-        <span class="card-medicine-dosage-content-value">{{
-          calculate(m[1])
-        }}</span>
+        <span class="card-medicine-dosage-content-value" [innerHTML]="calculate(m)"></span>
       </div>
     </div>
   </ion-card-content>

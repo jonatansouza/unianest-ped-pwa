@@ -26,10 +26,11 @@
     [item]="item"
     *ngFor="let item of items; let idx = index"
   ></app-card-medicine-dosage>
-  <div style="padding: 8px; margin-top: 16px">
-    <div *ngFor="let item of items; let idx = index">
+  <div style="padding: 8px; margin-top: 16px;">
+    <ng-container *ngFor="let item of items; let idx = index">
       <h4>{{ shoudSkip(item.id) }}</h4>
       <app-awesome-table
+        style="display: block; overflow-x: scroll;"
         [datatable]="item.datatable"
         *ngIf="item.datatable?.length"
       ></app-awesome-table>
@@ -40,6 +41,7 @@
         ></div>
       </div>
       <hr *ngIf="!!items && items.length > 1 && idx < items.length - 1" />
-    </div>
+    </ng-container>
   </div>
+
 </ion-content>

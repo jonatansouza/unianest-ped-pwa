@@ -142,6 +142,11 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Vancomicina', '15mg/kg', '-'],
     ],
     footnotes: ['- mg/kg quantidade de mg por quilo corporal da criança'],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Dose',
+    },
   },
   {
     id: 'Antieméticos',
@@ -181,7 +186,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Reversão',
     datatable: [
       ['Reversão', 'Dose'],
-      ['Neostigmina<br/>+ Atropina', '0,02mg/kg a 0.04mg/kg'],
+      ['Neostigmina<br/>+ Atropina', '0,02mg/kg + 0.04mg/kg'],
       ['Sugamadex', '2mg/kg a 16mg/kg'],
     ],
     footnotes: [],
@@ -195,10 +200,10 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Hipnóticos',
     datatable: [
       ['Hipnótico', 'Dose'],
-      ['Propofol', '2mg/kg'],
-      ['Ketamina', '1mg/kg'],
-      ['Etomidato', '0,02mg/kg'],
-      ['Midazilolam', '0,05mg/kg'],
+      ['Propofol', '2mg/kg a 3mg/kg'],
+      ['Ketamina', '1mg/kg a 2mg/kg'],
+      ['Etomidato', '0,2mg/kg a 0,3mg/kg'],
+      ['Midazilolam', '0,1mg/kg a 0,4mg/kg'],
     ],
     footnotes: [],
     metadata: {
@@ -223,7 +228,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
   {
     id: 'Anestésicos Locais',
     datatable: [
-      ['Anestésico Local', '', '', 'Concentração'],
+      ['<small>Anestésico Local</small>', '<small>Concentração</small>', '<small>Dose Máxima<br> S/ Vasocons...</small>','<small>Dose Máxima<br/>C/ Vasocons...</small>'],
       [
         'Lidocaína',
         '0,25%<br/>a 2%',
@@ -250,8 +255,13 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ],
     ],
     footnotes: [
-      '<div class="primary-square">Com Vasoconstrictor</div>',
-      '<div class="warning-square">Sem Vasoconstrictor</div>',
+      '<div class="primary-square">Sem Vasoconstrictor</div>',
+      '<div class="warning-square">Com Vasoconstrictor</div>',
     ],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Dose',
+    },
   },
 ];

@@ -1,4 +1,4 @@
-<div class="awsome-table-container">
+<div [class]="extendedContainer ? 'awesome-table-container-extended' : 'awesome-table-container'">
   <div class="awesome-table-header">
     <span *ngFor="let head of header" [innerHTML]="head"></span>
   </div>
