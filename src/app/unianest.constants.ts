@@ -141,7 +141,13 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Metronidazol', '10mg/kg', '-'],
       ['Vancomicina', '15mg/kg', '-'],
     ],
-    footnotes: ['- mg/kg quantidade de mg por quilo corporal da criança'],
+    footnotes: [
+      '<span class="danger">AVISO</span>',
+      '<b>Cefazolina:</b> Não exceder a dose de 2g (2000mg) na dose inicial e não exceder 1g (1000mg) na dose adicional.',
+      '<b>Amoxicilina + Clavulanato:</b> Não exceder a dose de 1g (1000mg) na dose inicial ou na dose adicional.',
+      '<b>Clindamicina</b> Não exceder a dose de 900mg.',
+      '<b>Metronidazol</b> Não exceder a dose de 500mg.',
+    ],
     metadata: {
       unit: 'kg',
       method: 'custom',
@@ -170,7 +176,8 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'BNM',
     datatable: [
       ['BNM', 'Dose'],
-      ['Cisatracúrio', '0,1mg'],
+      ['Atracúrio', '0,5mg/kg'],
+      ['Cisatracúrio', '0,1mg/kg'],
       ['Rocurônio', '0,6mg/kg a 1,2mg/kg'],
       ['Vecurônio', '0,1mg/kg'],
       ['Succinil-Colina', '1mg/kg a 2mg/kg'],
@@ -186,7 +193,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Reversão',
     datatable: [
       ['Reversão', 'Dose'],
-      ['Neostigmina<br/>+ Atropina', '0,02mg/kg + 0.04mg/kg'],
+      ['Atropina<br/>+ Neostigmina', '0,02mg/kg + 0.04mg/kg'],
       ['Sugamadex', '2mg/kg a 16mg/kg'],
     ],
     footnotes: [],
@@ -228,7 +235,12 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
   {
     id: 'Anestésicos Locais',
     datatable: [
-      ['<small>Anestésico Local</small>', '<small>Concentração</small>', '<small>Dose Máxima<br> S/ Vasocons...</small>','<small>Dose Máxima<br/>C/ Vasocons...</small>'],
+      [
+        '<small>Anestésico Local</small>',
+        '<small>Concentração</small>',
+        '<small>Dose Máxima<br> S/ Vasocons...</small>',
+        '<small>Dose Máxima<br/>C/ Vasocons...</small>',
+      ],
       [
         'Lidocaína',
         '0,25%<br/>a 2%',
@@ -242,7 +254,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
         '<span class="warning">3mg/kg</span>',
       ],
       [
-        '<small>Levobupivacaína</small>',
+        'Levobupivacaína',
         '0,125%<br/>a 0,5%',
         '<span class="primary">3mg/kg</span>',
         '<span class="warning">4mg/kg</span>',
@@ -265,3 +277,113 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     },
   },
 ];
+
+/*
+ * DOSAGE FUNCTIONS INIT
+ */
+export const getDosage = (
+  age: number,
+  weight: number,
+  item: IUnianestItems,
+  values: string[]
+) => {
+  const metadata = item?.metadata;
+
+  if (metadata?.method === 'custom')
+    return dosageSwitch(age, weight, item, values);
+
+  const v = values[1];
+  const delimiter = getDelimiter(v);
+  const items = v.split(` ${delimiter} `);
+
+  return items
+    .map((value) => {
+      const v = value.replace(item?.metadata?.unit || '', '').replace(',', '.');
+
+      const n = v.match(/\d+/g);
+      const parsed = Number(n?.join('.')) * weight;
+      return Number.isInteger(parsed)
+        ? parsed + ' mg'
+        : parsed.toFixed(2).replace('.', ',') + ' mg';
+    })
+    .join(` ${delimiter} `);
+};
+
+const getDelimiter = (str: string) => {
+  if (str.includes('+')) return '+';
+  return 'a';
+};
+
+const dosageSwitch = (
+  age: number,
+  weight: number,
+  item: IUnianestItems,
+  values: string[]
+): string => {
+  const key = item.id;
+  if (key === 'Antibióticos') {
+    return antibioticos(weight, values);
+  }
+  return anestesicosLocais(weight, values);
+};
+
+const weightReplace = (str: string) =>
+  str
+    .match(/([0-9]|[\,])+?/g)
+    ?.join('')
+    .replace(',', '.');
+
+const weightCalc = (weight: number, str: string): number => {
+  const replaced = weightReplace(str);
+  if (!replaced) return 0;
+
+  return Number(replaced) * weight;
+};
+
+const formatDose = (dose: number, measure: string) => {
+  if (dose === 0) return '-';
+  return Number.isInteger(dose)
+    ? dose + ' ' + measure
+    : dose.toFixed(2).replace('.', ',') + ' ' + measure;
+};
+
+const anestesicosLocais = (weight: number, params: string[]): string => {
+  const doses = params.slice(1);
+  const concentration = 'Concentração: ' + doses[0].replace('<br/>', ' ');
+  const doseWithout =
+    'Sem Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[1]), 'mg');
+  const doseWith =
+    'Com Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[2]), 'mg');
+  return concentration + '<br/>' + doseWithout + '<br/>' + doseWith;
+};
+
+const antibioticos = (weight: number, params: string[]): string => {
+  const maxDoses = [
+    { key: 'Cefazolina', start: 2000, end: 1000 },
+    { key: 'Amoxicilina', start: 1000, end: 1000 },
+    { key: 'Clindamicina', start: 900, end: 0 },
+    { key: 'Metronidazol', start: 500, end: 0 },
+  ];
+
+  const max = maxDoses.find((e) => params[0].includes(e.key));
+  const doses = params.slice(1);
+  const startDose = weightCalc(weight, doses[0]);
+  const startDoseStr =
+    'Dose inicial: ' +
+    formatDose(!max || max.start > startDose ? startDose : max.start, 'mg');
+  if (doses[1].length < 3) {
+    return startDoseStr;
+  }
+
+  const [dose, each] = doses[1].split('<br/>');
+  const added = weightCalc(weight, dose);
+  const addedDose =
+    'Dose adicional: ' +
+    formatDose(
+      !max || (max.end !== 0 && max.end > added) ? added : max.end,
+      'mg'
+    ) +
+    ' <br/>' +
+    each;
+  return startDoseStr + '<br/>' + addedDose;
+};

@@ -88,6 +88,12 @@ body {
   margin-right: 8px;
   background-color: var(--ion-color-primary);
 }
+
+.danger {
+  color: var(--ion-color-danger);
+  font-weight: bold;
+}
+
 .d-flex {
   display: flex;
 }
