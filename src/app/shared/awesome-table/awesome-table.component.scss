@@ -67,6 +67,24 @@
 }
 .awesome-table-container-extended {
   @extend .awesome-table-container;
-  min-width: 400px;
+  min-width: 480px;
   overflow-x: scroll;
+  .awesome-table-header {
+    span:last-child {
+      text-align: left;
+    }
+  }
+  .awesome-table-body {
+    .awesome-table-body-row {
+      span:last-child {
+        text-align: left;
+      }
+      span.text-align-right {
+        text-align: left !important;
+      }
+    }
+  }
+}
+.extended-flex {
+  min-width: 130px;
 }

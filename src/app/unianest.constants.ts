@@ -14,6 +14,7 @@ export interface IUnianestItems {
     unit?: string;
     column?: string;
     method?: string;
+    start?: number;
   };
 }
 
@@ -28,6 +29,7 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
     id: 2,
     icon: 'medicine.png',
     value: 'Pré-medicação',
+    items: ['Pré-medicação'],
   },
   {
     id: 3,
@@ -68,10 +70,10 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
       },
       { id: 12, value: 'Anestésicos Locais', items: ['Anestésicos Locais'] },
       { id: 13, value: 'Antibióticos', items: ['Antibióticos'] },
-      { id: 14, value: 'Analgésicos', items: [] },
+      { id: 14, value: 'Analgésicos', items: ['Analgésicos'] },
       { id: 15, value: 'Antieméticos', items: ['Antieméticos'] },
       { id: 16, value: 'Drogas Vasoativas', items: [] },
-      { id: 17, value: 'Outros', items: [] },
+      { id: 17, value: 'Outros', items: ['Outros'] },
     ],
   },
   {
@@ -135,7 +137,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     datatable: [
       ['Antibiótico', 'Dose inicial', 'Dose adicional'],
       ['Cefazolina', '50mg/kg', '25mg/kg<br/>a cada 4h'],
-      ['Amoxicilina<br/>+Clavulanato', '25mg/kg', '25mg/kg<br/>a cada 3h'],
+      ['Amoxicilina <br/>+ Clavulanato', '25mg/kg', '25mg/kg<br/>a cada 3h'],
       ['Gentamicina', '2,5mg/kg', '-'],
       ['Clindamicina', '20mg/kg', '-'],
       ['Metronidazol', '10mg/kg', '-'],
@@ -193,7 +195,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Reversão',
     datatable: [
       ['Reversão', 'Dose'],
-      ['Atropina<br/>+ Neostigmina', '0,02mg/kg + 0.04mg/kg'],
+      ['Atropina <br/>+ Neostigmina', '0,02mg/kg + 0.04mg/kg'],
       ['Sugamadex', '2mg/kg a 16mg/kg'],
     ],
     footnotes: [],
@@ -276,6 +278,76 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       column: 'Dose',
     },
   },
+  {
+    id: 'Outros',
+    datatable: [
+      ['Droga', 'Dose'],
+      ['Flumazenil <sup>1</sup>', '0,01mg/kg'],
+      ['Naloxona <sup>2</sup>', '0,005mg/kg'],
+      ['Furosemida', '0,25mg/kg a 1mg/kg'],
+      ['Manitol', '200mg/kg a 1000mg/kg'],
+      ['Ranitidina', '1,5mg/kg'],
+      ['Difenidramina', '1,25mg/kg'],
+      ['Hidrocortisona', '0,66mg/kg a 4mg/kg'],
+      ['Sulfato Magnésio <sup>3</sup>', '25mg/kg'],
+    ],
+    footnotes: [
+      '<sup>1</sup> Pode ser repetido de 1/1min até a dose máxima de 0,05 mg/kg ou 1mg',
+      '<sup>2</sup>  Pode ser repetido a cada 2-3min até obter a reversão desejada',
+      '<sup>3</sup> Máximo 2g',
+    ],
+    metadata: {
+      unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
+  },
+  {
+    id: 'Pré-medicação',
+    datatable: [
+      ['Droga', 'VO', 'IN', 'IM'],
+      ['Midazolam <sup>1</sup>', '0,5mg/kg', '0,3mg/kg', '-'],
+      ['Clonidina <sup>2</sup>', '4mcg/kg', '2mcg/kg', '-'],
+      [
+        '<small>Dexmedetomidina</small> <sup>2</sup>',
+        '2mcg/kg',
+        '2mcg/kg',
+        '-',
+      ],
+      ['Ketamina', '5mg/kg a 8mg/kg', '2mg/kg a 4mg/kg', '5mg/kg'],
+    ],
+    footnotes: [
+      '<sup>1</sup> Dose máxima de 20mg',
+      '<sup>2</sup>  Dose máxima de 200mcg',
+      '<b>VO:</b> Via oral',
+      '<b>IN:</b> Intranasal',
+      '<b>IM:</b> Intramuscular',
+    ],
+    metadata: {
+      unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
+  },
+  {
+    id: 'Analgésicos',
+    datatable: [
+      ['Droga', 'Dose'],
+      ['Paracetamol (P<10kg)', '7,5mg/kg'],
+      ['Paracetamol (P>=,10kg)', '15mg/kg'],
+      ['Dipirona', '30mg/kg a 50mg/kg'],
+      ['Cetorolaco', '0,5mg/kg'],
+      ['Tramadol', '1mg/kg a 2mg/kg'],
+      ['Morfina', '0,1mg/kg'],
+    ],
+    footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Dose',
+      start: 2,
+    },
+  },
 ];
 
 /*
@@ -291,15 +363,16 @@ export const getDosage = (
 
   if (metadata?.method === 'custom')
     return dosageSwitch(age, weight, item, values);
+  return baseWeightMultiply(weight, values);
+};
 
+const baseWeightMultiply = (weight: number, values: string[]) => {
   const v = values[1];
   const delimiter = getDelimiter(v);
   const items = v.split(` ${delimiter} `);
 
   return items
-    .map((value) => {
-      const v = value.replace(item?.metadata?.unit || '', '').replace(',', '.');
-
+    .map((v) => {
       const n = v.match(/\d+/g);
       const parsed = Number(n?.join('.')) * weight;
       return Number.isInteger(parsed)
@@ -323,6 +396,9 @@ const dosageSwitch = (
   const key = item.id;
   if (key === 'Antibióticos') {
     return antibioticos(weight, values);
+  }
+  if (key === 'Analgésicos') {
+    return analgesicos(weight, values);
   }
   return anestesicosLocais(weight, values);
 };
@@ -386,4 +462,11 @@ const antibioticos = (weight: number, params: string[]): string => {
     ' <br/>' +
     each;
   return startDoseStr + '<br/>' + addedDose;
+};
+
+const analgesicos = (weight: number, params: string[]): string => {
+  if (params[0].includes('Paracetamol')) {
+    return formatDose(weight >= 10 ? 15 * weight : 7.5 * weight, 'mg');
+  }
+  return baseWeightMultiply(weight, params);
 };

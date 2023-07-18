@@ -28,11 +28,19 @@ export class CardMedicineDosageComponent {
   get medicineDosage() {
     if (!this.item || !this.item.metadata) return [];
 
-    return this.item.datatable.slice(1);
+    return this.item.datatable.slice(this.item?.metadata?.start || 1);
   }
 
   calculate(params: string[]) {
     var { age, weight } = this.service;
     return getDosage(age, weight, this.item!, params);
+  }
+
+  replaceChars(c: string): string {
+    return c
+      .replace('(P>=,10kg)', '')
+      .replace('<small>', '')
+      .replace('</small>', '')
+      .replace('<br/>', '');
   }
 }

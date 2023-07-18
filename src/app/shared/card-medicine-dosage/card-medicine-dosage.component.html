@@ -13,9 +13,12 @@
       <div *ngFor="let m of medicineDosage">
         <span
           class="card-medicine-dosage-content-label"
-          [innerHTML]="m[0]"
+          [innerHTML]="replaceChars(m[0])"
         ></span>
-        <span class="card-medicine-dosage-content-value" [innerHTML]="calculate(m)"></span>
+        <span
+          class="card-medicine-dosage-content-value"
+          [innerHTML]="calculate(m)"
+        ></span>
       </div>
     </div>
   </ion-card-content>
