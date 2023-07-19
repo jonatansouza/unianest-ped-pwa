@@ -8,27 +8,30 @@ import { HomePage } from './home/home.page';
 const routes: Routes = [
   {
     path: '',
-    component: HomePage
+    component: HomePage,
   },
   {
     path: 'categorias',
-    component: CategoriesComponent
+    component: CategoriesComponent,
   },
   {
     path: 'categorias/:id',
-    component: CategoryDetailComponent
+    component: CategoryDetailComponent,
   },
   {
     path: 'dados',
-    component: DataReferenceComponent
+    component: DataReferenceComponent,
   },
-
+  {
+    path: 'home',
+    component: HomePage,
+  },
 ];
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules }),
   ],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
