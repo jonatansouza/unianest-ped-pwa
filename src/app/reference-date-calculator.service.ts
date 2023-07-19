@@ -72,6 +72,10 @@ export class ReferenceDateCalculatorService {
     return Number(this.ageModel.value);
   }
 
+  get isYear(): boolean {
+    return !!this.unitModel.value?.includes('anos');
+  }
+
   get weight() {
     if (!this.referenceForm.valid) return 0;
 

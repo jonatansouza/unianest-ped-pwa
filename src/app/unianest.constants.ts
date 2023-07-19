@@ -15,6 +15,7 @@ export interface IUnianestItems {
     column?: string;
     method?: string;
     start?: number;
+    isInverse?: boolean;
   };
 }
 
@@ -114,6 +115,12 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['12 anos', '6,5/7,0', '18', '4'],
     ],
     footnotes: ['* Posição do TOT no lábio superior'],
+    metadata: {
+      unit: 'age',
+      method: 'custom',
+      column: 'Dose',
+      isInverse: true,
+    },
   },
   {
     id: 'Máscara Laríngea',
@@ -131,6 +138,12 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       '- As medidas aqui indicadas são aproximadas, considerando crianças eutróficas. ',
       '- A recomendação é que se tenha o TOT do tamanho indicado para o paciente, com e sem cuff, além de um tamanho acima e um abaixo.',
     ],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Dose',
+      isInverse: true,
+    },
   },
   {
     id: 'Antibióticos',
@@ -233,6 +246,12 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['5 a 12 anos', '2,5', '1,6', '8'],
     ],
     footnotes: [],
+    metadata: {
+      unit: 'age',
+      method: 'custom',
+      column: 'Dose',
+      isInverse: true,
+    },
   },
   {
     id: 'Anestésicos Locais',
@@ -349,124 +368,3 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     },
   },
 ];
-
-/*
- * DOSAGE FUNCTIONS INIT
- */
-export const getDosage = (
-  age: number,
-  weight: number,
-  item: IUnianestItems,
-  values: string[]
-) => {
-  const metadata = item?.metadata;
-
-  if (metadata?.method === 'custom')
-    return dosageSwitch(age, weight, item, values);
-  return baseWeightMultiply(weight, values);
-};
-
-const baseWeightMultiply = (weight: number, values: string[]) => {
-  const v = values[1];
-  const delimiter = getDelimiter(v);
-  const items = v.split(` ${delimiter} `);
-
-  return items
-    .map((v) => {
-      const n = v.match(/\d+/g);
-      const parsed = Number(n?.join('.')) * weight;
-      return Number.isInteger(parsed)
-        ? parsed + ' mg'
-        : parsed.toFixed(2).replace('.', ',') + ' mg';
-    })
-    .join(` ${delimiter} `);
-};
-
-const getDelimiter = (str: string) => {
-  if (str.includes('+')) return '+';
-  return 'a';
-};
-
-const dosageSwitch = (
-  age: number,
-  weight: number,
-  item: IUnianestItems,
-  values: string[]
-): string => {
-  const key = item.id;
-  if (key === 'Antibióticos') {
-    return antibioticos(weight, values);
-  }
-  if (key === 'Analgésicos') {
-    return analgesicos(weight, values);
-  }
-  return anestesicosLocais(weight, values);
-};
-
-const weightReplace = (str: string) =>
-  str
-    .match(/([0-9]|[\,])+?/g)
-    ?.join('')
-    .replace(',', '.');
-
-const weightCalc = (weight: number, str: string): number => {
-  const replaced = weightReplace(str);
-  if (!replaced) return 0;
-
-  return Number(replaced) * weight;
-};
-
-const formatDose = (dose: number, measure: string) => {
-  if (dose === 0) return '-';
-  return Number.isInteger(dose)
-    ? dose + ' ' + measure
-    : dose.toFixed(2).replace('.', ',') + ' ' + measure;
-};
-
-const anestesicosLocais = (weight: number, params: string[]): string => {
-  const doses = params.slice(1);
-  const concentration = 'Concentração: ' + doses[0].replace('<br/>', ' ');
-  const doseWithout =
-    'Sem Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[1]), 'mg');
-  const doseWith =
-    'Com Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[2]), 'mg');
-  return concentration + '<br/>' + doseWithout + '<br/>' + doseWith;
-};
-
-const antibioticos = (weight: number, params: string[]): string => {
-  const maxDoses = [
-    { key: 'Cefazolina', start: 2000, end: 1000 },
-    { key: 'Amoxicilina', start: 1000, end: 1000 },
-    { key: 'Clindamicina', start: 900, end: 0 },
-    { key: 'Metronidazol', start: 500, end: 0 },
-  ];
-
-  const max = maxDoses.find((e) => params[0].includes(e.key));
-  const doses = params.slice(1);
-  const startDose = weightCalc(weight, doses[0]);
-  const startDoseStr =
-    'Dose inicial: ' +
-    formatDose(!max || max.start > startDose ? startDose : max.start, 'mg');
-  if (doses[1].length < 3) {
-    return startDoseStr;
-  }
-
-  const [dose, each] = doses[1].split('<br/>');
-  const added = weightCalc(weight, dose);
-  const addedDose =
-    'Dose adicional: ' +
-    formatDose(
-      !max || (max.end !== 0 && max.end > added) ? added : max.end,
-      'mg'
-    ) +
-    ' <br/>' +
-    each;
-  return startDoseStr + '<br/>' + addedDose;
-};
-
-const analgesicos = (weight: number, params: string[]): string => {
-  if (params[0].includes('Paracetamol')) {
-    return formatDose(weight >= 10 ? 15 * weight : 7.5 * weight, 'mg');
-  }
-  return baseWeightMultiply(weight, params);
-};

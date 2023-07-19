@@ -1,0 +1,180 @@
+import { IUnianestItems } from './unianest.constants';
+
+/*
+ * DOSAGE FUNCTIONS INIT
+ */
+export const getDosage = (
+  age: number,
+  weight: number,
+  item: IUnianestItems,
+  values: string[]
+) => {
+  const metadata = item?.metadata;
+
+  if (metadata?.method === 'custom')
+    return dosageSwitch(age, weight, item, values);
+
+  return baseWeightMultiply(weight, values);
+};
+
+export const inverseMatrixAndFilter = (
+  value: number,
+  unit: 'age' | 'weight',
+  datatable: string[][]
+): string[][] => {
+  const drugs = datatable[0].slice(1);
+  const filter =
+    unit === 'age'
+      ? filterInverseMatrixAge(value)
+      : filterInverseMatrixWeight(value);
+
+  let lines = datatable.find(filter);
+
+  if (!lines) lines = datatable[datatable.length - 1];
+
+  return drugs.map((e, idx) => [e, lines![idx + 1]]);
+};
+
+const filterInverseMatrixAge = (value: number) => (e: string[]) => {
+  const values = e[0].match(/\d+/g)?.map((n) => {
+    if (e[0].includes('an')) return Number(n) * 12;
+    return Number(n);
+  })!;
+  if (!values || !values.length) return false;
+  if (values?.length === 1 && value <= Number(values[0])) {
+    return true;
+  }
+  if (value >= values[0] && value < values[1]) {
+    return true;
+  }
+  return false;
+};
+
+const filterInverseMatrixWeight = (value: number) => (e: string[]) => {
+  const values = e[0].match(/\d+/g)?.map((e) => Number(e))!;
+  if (!values || !values.length) return false;
+  if (values?.length === 1 && value <= Number(values[0])) {
+    return true;
+  }
+  if (value >= values[0] && value < values[1]) {
+    return true;
+  }
+  return false;
+};
+
+const baseAge = (values: string[]) => {
+  return values[1];
+};
+
+const baseWeightMultiply = (weight: number, values: string[]) => {
+  const v = values[1];
+  const delimiter = getDelimiter(v);
+  const items = v.split(` ${delimiter} `);
+
+  return items
+    .map((v) => {
+      const n = v.match(/\d+/g);
+      const parsed = Number(n?.join('.')) * weight;
+      return Number.isInteger(parsed)
+        ? parsed + ' mg'
+        : parsed.toFixed(2).replace('.', ',') + ' mg';
+    })
+    .join(` ${delimiter} `);
+};
+
+const getDelimiter = (str: string) => {
+  if (str.includes('+')) return '+';
+  return 'a';
+};
+
+const dosageSwitch = (
+  age: number,
+  weight: number,
+  item: IUnianestItems,
+  values: string[]
+): string => {
+  const key = item.id;
+  if (item.metadata?.unit === 'age') return baseAge(values);
+  if (key === 'Antibióticos') {
+    return antibioticos(weight, values);
+  }
+  if (key === 'Analgésicos') {
+    return analgesicos(weight, values);
+  }
+  if (key === 'Anestésicos Locais') {
+    return anestesicosLocais(weight, values);
+  }
+  return '';
+};
+
+const weightReplace = (str: string) =>
+  str
+    .match(/([0-9]|[\,])+?/g)
+    ?.join('')
+    .replace(',', '.');
+
+const weightCalc = (weight: number, str: string): number => {
+  const replaced = weightReplace(str);
+  if (!replaced) return 0;
+
+  return Number(replaced) * weight;
+};
+
+const formatDose = (dose: number, measure: string) => {
+  if (dose === 0) return '-';
+  return Number.isInteger(dose)
+    ? dose + ' ' + measure
+    : dose.toFixed(2).replace('.', ',') + ' ' + measure;
+};
+
+const anestesicosLocais = (weight: number, params: string[]): string => {
+  const doses = params.slice(1);
+  const concentration = 'Concentração: ' + doses[0].replace('<br/>', ' ');
+  const doseWithout =
+    'Sem Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[1]), 'mg');
+  const doseWith =
+    'Com Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[2]), 'mg');
+  return concentration + '<br/>' + doseWithout + '<br/>' + doseWith;
+};
+
+const antibioticos = (weight: number, params: string[]): string => {
+  const maxDoses = [
+    { key: 'Cefazolina', start: 2000, end: 1000 },
+    { key: 'Amoxicilina', start: 1000, end: 1000 },
+    { key: 'Clindamicina', start: 900, end: 0 },
+    { key: 'Metronidazol', start: 500, end: 0 },
+  ];
+
+  const max = maxDoses.find((e) => params[0].includes(e.key));
+  const doses = params.slice(1);
+  const startDose = weightCalc(weight, doses[0]);
+  const startDoseStr =
+    'Dose inicial: ' +
+    formatDose(!max || max.start > startDose ? startDose : max.start, 'mg');
+  if (doses[1].length < 3) {
+    return startDoseStr;
+  }
+
+  const [dose, each] = doses[1].split('<br/>');
+  const added = weightCalc(weight, dose);
+  const addedDose =
+    'Dose adicional: ' +
+    formatDose(
+      !max || (max.end !== 0 && max.end > added) ? added : max.end,
+      'mg'
+    ) +
+    ' <br/>' +
+    each;
+  return startDoseStr + '<br/>' + addedDose;
+};
+
+const analgesicos = (weight: number, params: string[]): string => {
+  if (params[0].includes('Paracetamol')) {
+    return formatDose(weight >= 10 ? 15 * weight : 7.5 * weight, 'mg');
+  }
+  return baseWeightMultiply(weight, params);
+};
+
+const anestesicoInalatorio = (age: number, item: IUnianestItems) => {
+  return 'Test';
+};

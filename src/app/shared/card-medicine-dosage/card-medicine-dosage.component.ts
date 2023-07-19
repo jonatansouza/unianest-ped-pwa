@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ReferenceDateCalculatorService } from 'src/app/reference-date-calculator.service';
-import { IUnianestItems, getDosage } from 'src/app/unianest.constants';
+import { getDosage, inverseMatrixAndFilter } from 'src/app/unianest.calculate';
+import { IUnianestItems } from 'src/app/unianest.constants';
 
 @Component({
   selector: 'app-card-medicine-dosage',
@@ -25,13 +26,30 @@ export class CardMedicineDosageComponent {
     return this.service.ageLabel;
   }
 
+  get paramsToInverse(): number {
+    if (this.item?.metadata?.unit === 'age') {
+      return this.service.age;
+    }
+    return this.service.weight;
+  }
+
   get medicineDosage() {
     if (!this.item || !this.item.metadata) return [];
+
+    const unit = this.item?.metadata?.unit === 'age' ? 'age' : 'weight';
+
+    if (this.item.metadata.isInverse)
+      return inverseMatrixAndFilter(
+        this.paramsToInverse,
+        unit,
+        this.item.datatable
+      );
 
     return this.item.datatable.slice(this.item?.metadata?.start || 1);
   }
 
   calculate(params: string[]) {
+    if (this.item?.metadata?.isInverse) return params[1] || '-';
     var { age, weight } = this.service;
     return getDosage(age, weight, this.item!, params);
   }
