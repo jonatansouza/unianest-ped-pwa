@@ -1,6 +1,7 @@
 import { Component, OnInit, isDevMode } from '@angular/core';
-import { SwUpdate } from '@angular/service-worker';
+import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { AlertController } from '@ionic/angular';
+import { filter, map } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -12,20 +13,23 @@ export class AppComponent implements OnInit {
     this.swUpdate.checkForUpdate();
   }
   async ngOnInit() {
-    console.log(`IsDevMode: ${isDevMode()}`)
-    const version = localStorage.getItem('version');
-
-    if(!!version && !isNaN(Number(version)) && (new Date().getTime() - Number(version)) < 3600000) {
-      console.log('nothing to do!')
-      return;
-    }
+    console.log(`IsDevMode: ${isDevMode()}`);
 
     if (this.swUpdate.isEnabled) {
-      const sub = this.swUpdate.versionUpdates.subscribe(v => {
-        sub.unsubscribe();
-        localStorage.setItem('version', `${new Date().getTime()}`)
-        this.showUpdateAlert();
-      });
+      const sub = this.swUpdate.versionUpdates
+        .pipe(
+          filter(
+            (evt): evt is VersionReadyEvent => evt.type === 'VERSION_READY'
+          ),
+          map((evt) => ({
+            type: 'UPDATE_AVAILABLE',
+            current: evt.currentVersion,
+            available: evt.latestVersion,
+          }))
+        )
+        .subscribe((evt) => {
+          this.showUpdateAlert();
+        });
 
       // Force the check for an update
       this.swUpdate.checkForUpdate();
