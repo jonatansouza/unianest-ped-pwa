@@ -1,10 +1,24 @@
 <ion-content [fullscreen]="true">
   <div class="start-page">
-    <img [hidden]="!fadeOut" [class.fade-out]="fadeOut" class="logo-init" src="../../assets/icons/logo.png" alt="logo">
-    <p [hidden]="!fadeOutText" [class.fade-out-text]="fadeOutText">
+    <img
+      [hidden]="!fadeOut"
+      [class.fade-out]="fadeOut"
+      class="logo-init"
+      src="../../assets/icons/logo.png"
+      alt="logo"
+    />
+    <p
+      class="text-home"
+      [hidden]="!fadeOutText"
+      [class.fade-out-text]="fadeOutText"
+    >
       UNIANEST-PED
     </p>
-    <small [hidden]="!fadeOutText" [class.fade-out-text]="fadeOutText">
+    <small
+      class="text-home"
+      [hidden]="!fadeOutText"
+      [class.fade-out-text]="fadeOutText"
+    >
       PPGMED - UNIRIO
     </small>
   </div>

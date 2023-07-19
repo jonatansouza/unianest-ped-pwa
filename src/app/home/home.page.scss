@@ -1,36 +1,15 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
-}
 .start-page {
+  background-image: url("../../assets/images/home.jpg");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: 50% 120px;
+  background-size: 200% 100%;
+  opacity: 0.9;
   display: flex;
   flex-direction: column;
   align-items: center;
   height: 100%;
-  padding-top: 160px;
+  padding-top: 12px;
 }
 .fade-out {
   animation: fadeOut 1s forwards;
@@ -40,7 +19,6 @@
 }
 .logo-init {
   width: clamp(120px, 30%, 150px);
-
 }
 
 @keyframes fadeOut {
@@ -52,4 +30,9 @@
     opacity: 1;
     transform: translateX(0);
   }
+}
+.text-home {
+  font-weight: bold;
+  line-height: 0;
+  background-color: #c4c4c4;
 }
