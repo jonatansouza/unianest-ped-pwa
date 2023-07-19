@@ -10,7 +10,7 @@ import { filter, map } from 'rxjs';
 })
 export class AppComponent implements OnInit {
   constructor(private swUpdate: SwUpdate, private alertCtrl: AlertController) {
-    this.swUpdate.checkForUpdate();
+    if (!isDevMode()) this.swUpdate.checkForUpdate();
   }
   async ngOnInit() {
     console.log(`IsDevMode: ${isDevMode()}`);

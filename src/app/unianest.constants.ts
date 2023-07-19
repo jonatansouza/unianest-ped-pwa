@@ -336,15 +336,17 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Ketamina', '5mg/kg a 8mg/kg', '2mg/kg a 4mg/kg', '5mg/kg'],
     ],
     footnotes: [
+      '<span class="primary">Observações:</span>',
       '<sup>1</sup> Dose máxima de 20mg',
       '<sup>2</sup>  Dose máxima de 200mcg',
+      '<span class="primary">Legenda:</span>',
       '<b>VO:</b> Via oral',
       '<b>IN:</b> Intranasal',
       '<b>IM:</b> Intramuscular',
     ],
     metadata: {
       unit: 'kg',
-      method: 'replace',
+      method: 'custom',
       column: 'Dose',
     },
   },

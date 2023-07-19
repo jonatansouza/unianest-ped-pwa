@@ -104,14 +104,20 @@ const dosageSwitch = (
   if (key === 'Anestésicos Locais') {
     return anestesicosLocais(weight, values);
   }
+  if (key === 'Pré-medicação') {
+    return preMedication(weight, values);
+  }
+
   return '';
 };
 
-const weightReplace = (str: string) =>
-  str
+const weightReplace = (str: string) => {
+  if (!str || str === '-') return 0;
+  return str
     .match(/([0-9]|[\,])+?/g)
     ?.join('')
     .replace(',', '.');
+};
 
 const weightCalc = (weight: number, str: string): number => {
   const replaced = weightReplace(str);
@@ -175,6 +181,28 @@ const analgesicos = (weight: number, params: string[]): string => {
   return baseWeightMultiply(weight, params);
 };
 
-const anestesicoInalatorio = (age: number, item: IUnianestItems) => {
-  return 'Test';
+const preMedication = (weight: number, params: string[]) => {
+  const doses = params.slice(1);
+  const d0unit = doses[0].includes('mcg') ? 'mcg' : 'mg';
+  const d1unit = doses[1].includes('mcg') ? 'mcg' : 'mg';
+  const d2unit = doses[2].includes('mcg') ? 'mcg' : 'mg';
+  const doseOral = baseWeightMultiply(weight, ['', doses[0]]).replace(
+    'mg',
+    d0unit
+  );
+  const doseIntraNose = baseWeightMultiply(weight, ['', doses[1]]).replace(
+    'mg',
+    d1unit
+  );
+  const doseIntraMuscle = formatDose(weightCalc(weight, doses[2]), d2unit);
+  return (
+    'Oral: ' +
+    doseOral +
+    '<br/>' +
+    'Intranasal: ' +
+    doseIntraNose +
+    '<br/>' +
+    'Intramuscular: ' +
+    doseIntraMuscle
+  );
 };
