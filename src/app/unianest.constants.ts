@@ -3,6 +3,7 @@ export interface IUnianestCategory {
   value: string;
   items?: string[];
   icon?: string;
+  filename?: string;
   subCategories?: IUnianestCategory[];
 }
 
@@ -81,6 +82,23 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
     id: 7,
     icon: 'lung-heart.png',
     value: 'Reanimação Cardiopulmonar (RCP)',
+    subCategories: [
+      {
+        id: 18,
+        value: 'Parada Cardiorrespiratória',
+        filename: 'rcp/18.pdf',
+      },
+      {
+        id: 19,
+        value: 'Bradicardia',
+        filename: 'rcp/19.pdf',
+      },
+      {
+        id: 20,
+        value: 'Taquicardia',
+        filename: 'rcp/20.pdf',
+      },
+    ],
   },
 ];
 

@@ -20,28 +20,34 @@
   [buttons]="toastButtons"
 ></ion-toast>
 <ion-content color="light">
-  <app-data-show></app-data-show>
-  <app-card-medicine-dosage
-    [categoryId]="item.id"
-    [item]="item"
-    *ngFor="let item of items; let idx = index"
-  ></app-card-medicine-dosage>
-  <div style="padding: 8px; margin-top: 16px;">
-    <ng-container *ngFor="let item of items; let idx = index">
-      <h4>{{ shoudSkip(item.id) }}</h4>
-      <app-awesome-table
-        style="display: block; overflow-x: scroll;"
-        [datatable]="item.datatable"
-        *ngIf="item.datatable?.length"
-      ></app-awesome-table>
-      <div class="category-footnote">
-        <div
-          [innerHTML]="footnote"
-          *ngFor="let footnote of item.footnotes"
-        ></div>
-      </div>
-      <hr *ngIf="!!items && items.length > 1 && idx < items.length - 1" />
-    </ng-container>
-  </div>
-
+  <ng-container *ngIf="!!fileItem">
+    <div style="margin-top: 48px">
+      <img [src]="'../../assets/' + fileItem.filename" alt="" />
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!fileItem">
+    <app-data-show></app-data-show>
+    <app-card-medicine-dosage
+      [categoryId]="item.id"
+      [item]="item"
+      *ngFor="let item of items; let idx = index"
+    ></app-card-medicine-dosage>
+    <div style="padding: 8px; margin-top: 16px">
+      <ng-container *ngFor="let item of items; let idx = index">
+        <h4>{{ shoudSkip(item.id) }}</h4>
+        <app-awesome-table
+          style="display: block; overflow-x: scroll"
+          [datatable]="item.datatable"
+          *ngIf="item.datatable?.length"
+        ></app-awesome-table>
+        <div class="category-footnote">
+          <div
+            [innerHTML]="footnote"
+            *ngFor="let footnote of item.footnotes"
+          ></div>
+        </div>
+        <hr *ngIf="!!items && items.length > 1 && idx < items.length - 1" />
+      </ng-container>
+    </div>
+  </ng-container>
 </ion-content>
