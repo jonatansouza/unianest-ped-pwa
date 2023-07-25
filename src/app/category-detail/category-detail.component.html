@@ -4,7 +4,7 @@
       <ion-icon name="chevron-back-outline"></ion-icon>
     </ion-button>
   </ion-buttons>
-  <ion-title>{{ name }}</ion-title>
+  <ion-title>{{ name || fileItem?.value }}</ion-title>
   <ion-buttons slot="end">
     <ion-button id="open-toast" fill="clear" size="small">
       <ion-icon name="information-circle-outline"></ion-icon>
@@ -21,9 +21,10 @@
 ></ion-toast>
 <ion-content color="light">
   <ng-container *ngIf="!!fileItem">
-    <div style="margin-top: 48px">
-      <img [src]="'../../assets/' + fileItem.filename" alt="" />
-    </div>
+    <pdf-viewer-app
+      style="display: block"
+      [pdfPath]="'../../assets/' + fileItem.filename"
+    ></pdf-viewer-app>
   </ng-container>
   <ng-container *ngIf="!fileItem">
     <app-data-show></app-data-show>

@@ -7,10 +7,12 @@ import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CategoriesComponent } from './categories/categories.component';
 import { CategoryDetailComponent } from './category-detail/category-detail.component';
+import { PdfViewerComponent } from './category-detail/pdf-viewer.component';
 import { DataReferenceComponent } from './data-reference/data-reference.component';
 import { DataShowComponent } from './data-show.component';
 import { HomePage } from './home/home.page';
@@ -29,9 +31,11 @@ import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianes
     UnianestItemGroupComponent,
     DataShowComponent,
     CardMedicineDosageComponent,
+    PdfViewerComponent,
   ],
   imports: [
     BrowserModule,
+    PdfViewerModule,
     IonicModule.forRoot(),
     AppRoutingModule,
     FormsModule,

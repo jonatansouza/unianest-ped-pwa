@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController } from '@ionic/angular';
 import {
   IUnianestCategory,
   IUnianestItems,
@@ -18,7 +17,7 @@ export class CategoryDetailComponent implements OnInit {
   items: IUnianestItems[] | undefined = [];
   fileItem: IUnianestCategory | undefined = undefined;
 
-  constructor(private route: ActivatedRoute, private router: NavController) {
+  constructor(private route: ActivatedRoute) {
     this.route.params.subscribe((param) => {
       this.name = '';
       this.items = [];
@@ -34,8 +33,6 @@ export class CategoryDetailComponent implements OnInit {
 
       if (item?.filename) {
         this.fileItem = item;
-        window.open('../../assets/' + item.filename, '_blank');
-        this.router.navigateBack(['/categorias']);
         return;
       }
 
