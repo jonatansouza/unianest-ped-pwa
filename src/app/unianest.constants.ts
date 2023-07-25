@@ -34,11 +34,6 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
     items: ['Pré-medicação'],
   },
   {
-    id: 3,
-    value: 'Sinais Vitais',
-    icon: 'heart.png',
-  },
-  {
     id: 4,
     value: 'Via Aérea',
     icon: 'lungs.png',
@@ -82,6 +77,11 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
     id: 7,
     icon: 'lung-heart.png',
     value: 'Reanimação Cardiopulmonar (RCP)',
+  },
+  {
+    id: 21,
+    icon: 'algorithm.png',
+    value: 'Algorítmos de RCP',
     subCategories: [
       {
         id: 18,
@@ -99,6 +99,11 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
         filename: 'rcp/20.pdf',
       },
     ],
+  },
+  {
+    id: 3,
+    value: 'Sinais Vitais',
+    icon: 'heart.png',
   },
 ];
 
