@@ -66,7 +66,7 @@ const baseAge = (values: string[]) => {
   return values[1];
 };
 
-const baseWeightMultiply = (weight: number, values: string[]) => {
+const baseWeightMultiply = (weight: number, values: string[], unit = 'mg') => {
   const v = values[1];
   const delimiter = getDelimiter(v);
   const items = v.split(` ${delimiter} `);
@@ -76,8 +76,8 @@ const baseWeightMultiply = (weight: number, values: string[]) => {
       const n = v.match(/\d+/g);
       const parsed = Number(n?.join('.')) * weight;
       return Number.isInteger(parsed)
-        ? parsed + ' mg'
-        : parsed.toFixed(2).replace('.', ',') + ' mg';
+        ? parsed + ' ' + unit
+        : parsed.toFixed(2).replace('.', ',') + ' ' + unit;
     })
     .join(` ${delimiter} `);
 };
@@ -106,6 +106,9 @@ const dosageSwitch = (
   }
   if (key === 'Pré-medicação') {
     return preMedication(weight, values);
+  }
+  if (key === 'Desfibrilação' || key === 'Cardioversão') {
+    return choques(weight, values);
   }
 
   return '';
@@ -205,4 +208,10 @@ const preMedication = (weight: number, params: string[]) => {
     'Intramuscular: ' +
     doseIntraMuscle
   );
+};
+
+const choques = (weight: number, params: string[]) => {
+  if (params[1].includes('>'))
+    return '> ' + baseWeightMultiply(weight, params, 'J');
+  return baseWeightMultiply(weight, params, 'J');
 };

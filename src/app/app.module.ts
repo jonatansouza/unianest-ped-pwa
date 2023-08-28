@@ -11,6 +11,7 @@ import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { CategoriesComponent } from './categories/categories.component';
+import { CategoryDetailRouterComponent } from './category-detail-router/category-detail-router.component';
 import { CategoryDetailComponent } from './category-detail/category-detail.component';
 import { PdfViewerComponent } from './category-detail/pdf-viewer.component';
 import { DataReferenceComponent } from './data-reference/data-reference.component';
@@ -26,6 +27,7 @@ import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianes
     HomePage,
     CategoriesComponent,
     CategoryDetailComponent,
+    CategoryDetailRouterComponent,
     AwesomeTableComponent,
     DataReferenceComponent,
     UnianestItemGroupComponent,

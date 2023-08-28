@@ -7,14 +7,13 @@ import { UNIANEST_CATEGORIES } from '../unianest.constants';
   templateUrl: './categories.component.html',
   styleUrls: ['./categories.component.scss'],
 })
-export class CategoriesComponent  implements OnInit {
+export class CategoriesComponent implements OnInit {
   categories = UNIANEST_CATEGORIES;
-  constructor(private navCtrl: NavController) { }
+  constructor(private navCtrl: NavController) {}
 
   ngOnInit() {}
 
   nav(id: number) {
-    this.navCtrl.navigateForward(['categorias/' + id])
+    this.navCtrl.navigateForward(['categorias/' + id]);
   }
-
 }

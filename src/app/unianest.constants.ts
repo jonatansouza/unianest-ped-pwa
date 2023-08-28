@@ -77,6 +77,11 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
     id: 7,
     icon: 'lung-heart.png',
     value: 'Reanimação Cardiopulmonar (RCP)',
+    subCategories: [
+      { id: 22, value: 'Compressões Torácicas', items: [] },
+      { id: 23, value: 'Drogas', items: [] },
+      { id: 24, value: 'Choque', items: ['Cardioversão', 'Desfibrilação'] },
+    ],
   },
   {
     id: 21,
@@ -390,6 +395,37 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       method: 'custom',
       column: 'Dose',
       start: 2,
+    },
+  },
+  {
+    id: 'Cardioversão',
+    datatable: [
+      ['Ação', 'Carga'],
+      ['1º Choque', '0,5J/kg a 1J/kg'],
+      ['2º Choque', '2J/kg'],
+    ],
+    footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Carga',
+    },
+  },
+  {
+    id: 'Desfibrilação',
+    datatable: [
+      ['Ação', 'Carga'],
+      ['1º Choque', '2J/kg'],
+      ['2º Choque', '4J/kg'],
+      ['Choques Subsequentes', '> 4J/kg'],
+    ],
+    footnotes: [
+      '- Carga Máxima: 10J/kg ou 360J (monofásico) / 200J (bifásico)',
+    ],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Carga',
     },
   },
 ];

@@ -1,54 +1,31 @@
-<ion-toolbar>
-  <ion-buttons slot="start">
-    <ion-button routerLink="/categorias">
-      <ion-icon name="chevron-back-outline"></ion-icon>
-    </ion-button>
-  </ion-buttons>
-  <ion-title>{{ name || fileItem?.value }}</ion-title>
-  <ion-buttons slot="end">
-    <ion-button id="open-toast" fill="clear" size="small">
-      <ion-icon name="information-circle-outline"></ion-icon>
-    </ion-button>
-  </ion-buttons>
-</ion-toolbar>
-<ion-toast
-  trigger="open-toast"
-  color="warning"
-  position="top"
-  message="Para melhor experiência, preencha os dados da criança utilizando o lápis na barra ou acessando `Dados` pelo menu inferior"
-  [duration]="10000"
-  [buttons]="toastButtons"
-></ion-toast>
-<ion-content color="light">
-  <ng-container *ngIf="!!fileItem">
-    <pdf-viewer-app
-      style="display: block"
-      [pdfPath]="'../../assets/' + fileItem.filename"
-    ></pdf-viewer-app>
-  </ng-container>
-  <ng-container *ngIf="!fileItem">
-    <app-data-show></app-data-show>
-    <app-card-medicine-dosage
-      [categoryId]="item.id"
-      [item]="item"
-      *ngFor="let item of items; let idx = index"
-    ></app-card-medicine-dosage>
-    <div style="padding: 8px; margin-top: 16px">
-      <ng-container *ngFor="let item of items; let idx = index">
-        <h4>{{ shoudSkip(item.id) }}</h4>
-        <app-awesome-table
-          style="display: block; overflow-x: scroll"
-          [datatable]="item.datatable"
-          *ngIf="item.datatable?.length"
-        ></app-awesome-table>
-        <div class="category-footnote">
-          <div
-            [innerHTML]="footnote"
-            *ngFor="let footnote of item.footnotes"
-          ></div>
-        </div>
-        <hr *ngIf="!!items && items.length > 1 && idx < items.length - 1" />
-      </ng-container>
-    </div>
-  </ng-container>
-</ion-content>
+<ng-container *ngIf="!!fileItem">
+  <pdf-viewer-app
+    style="display: block"
+    [pdfPath]="'../../assets/' + fileItem.filename"
+  ></pdf-viewer-app>
+</ng-container>
+<ng-container *ngIf="!fileItem">
+  <app-data-show></app-data-show>
+  <app-card-medicine-dosage
+    [categoryId]="item.id"
+    [item]="item"
+    *ngFor="let item of items; let idx = index"
+  ></app-card-medicine-dosage>
+  <div style="padding: 8px; margin-top: 16px">
+    <ng-container *ngFor="let item of items; let idx = index">
+      <h4>{{ shoudSkip(item.id) }}</h4>
+      <app-awesome-table
+        style="display: block; overflow-x: scroll"
+        [datatable]="item.datatable"
+        *ngIf="item.datatable?.length"
+      ></app-awesome-table>
+      <div class="category-footnote">
+        <div
+          [innerHTML]="footnote"
+          *ngFor="let footnote of item.footnotes"
+        ></div>
+      </div>
+      <hr *ngIf="!!items && items.length > 1 && idx < items.length - 1" />
+    </ng-container>
+  </div>
+</ng-container>
