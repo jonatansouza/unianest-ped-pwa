@@ -1,0 +1,80 @@
+<app-data-show></app-data-show>
+<ng-container *ngIf="isBaby">
+  <ion-card>
+    <ion-card-content>
+      <div class="card-medicine-dosage-header">
+        <span class="card-medicine-dosage-title">Idade inferior 12 meses</span>
+        <span class="card-medicine-dosage-title" style="color: gray">
+          <small> Parâmetros para criança</small></span
+        >
+        <div style="font-weight: bold; color: var(--ion-color-danger)">
+          Idade: {{ age }}, Peso: {{ weight }}
+        </div>
+      </div>
+      <div class="card-medicine-dosage-content">
+        <div *ngFor="let m of medicineDosage">
+          <span
+            class="card-medicine-dosage-content-label"
+            [innerHTML]="m[0]"
+          ></span>
+          <span
+            class="card-medicine-dosage-content-value"
+            [innerHTML]="m[1]"
+          ></span>
+        </div>
+      </div>
+      <div style="margin-top: 16px">
+        <span class="primary-label"> 1 Socorrista </span>
+        <img
+          style="width: 250px"
+          src="../../assets/images/rcp-baby1.jpg"
+          alt="1 socorrista"
+        />
+      </div>
+      <div style="margin-top: 16px">
+        <span class="primary-label"> 2 Socorrista </span>
+        <img
+          style="width: 250px"
+          src="../../assets/images/rcp-baby2.jpg"
+          alt="1 socorrista"
+        />
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ng-container>
+<ng-container *ngIf="isChild">
+  <ion-card>
+    <ion-card-content>
+      <div class="card-medicine-dosage-header">
+        <span class="card-medicine-dosage-title"
+          >Idade superior ou igual a 1 ano</span
+        >
+        <span class="card-medicine-dosage-title" style="color: gray">
+          <small> Parâmetros para criança</small></span
+        >
+        <div style="font-weight: bold; color: var(--ion-color-danger)">
+          Idade: {{ age }}, Peso: {{ weight }}
+        </div>
+      </div>
+      <div class="card-medicine-dosage-content">
+        <div *ngFor="let m of medicineDosage2">
+          <span
+            class="card-medicine-dosage-content-label"
+            [innerHTML]="m[0]"
+          ></span>
+          <span
+            class="card-medicine-dosage-content-value"
+            [innerHTML]="m[1]"
+          ></span>
+        </div>
+      </div>
+      <div style="margin-top: 16px">
+        <img
+          style="width: 280px"
+          src="../../assets/images/rcp-child.png"
+          alt="1 socorrista"
+        />
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ng-container>

@@ -34,7 +34,7 @@ import {
     <ion-content color="light">
       <ng-container *ngIf="hasCustomTemplate(); else genericTemplate">
         <!-- BEGIN CUSTOM TEMPLATES-->
-        <p>Custom template</p>
+        <app-rcp-chest-compression></app-rcp-chest-compression>
         <!-- END CUSTOM TEMPLATE-->
       </ng-container>
       <ng-template #genericTemplate>
