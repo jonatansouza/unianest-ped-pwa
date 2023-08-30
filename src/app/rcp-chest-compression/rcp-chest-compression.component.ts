@@ -30,7 +30,7 @@ export class RcpChestCompressionComponent {
       ['Profundidade', '4 cm'],
       ['Frequência', '100 - 120/min'],
       [
-        'Razão <br/> (Compressão/Ventilação)',
+        'Razão (Compressão/Ventilação)',
         '30:2 se 1 socorrista<br/>15:2 se 2 socorristas<br/>20-30/min se via aérea avançada',
       ],
     ];
@@ -41,7 +41,7 @@ export class RcpChestCompressionComponent {
       ['Profundidade', '5 cm'],
       ['Frequência', '100 - 120/min'],
       [
-        'Razão <br/> (Compressão/Ventilação)',
+        'Razão (Compressão/Ventilação)',
         '30:2 se 1 socorrista<br/>15:2 se 2 socorristas<br/>20-30/min se via aérea avançada',
       ],
     ];
