@@ -18,6 +18,7 @@ import { DataReferenceComponent } from './data-reference/data-reference.componen
 import { DataShowComponent } from './data-show.component';
 import { HomePage } from './home/home.page';
 import { RcpChestCompressionComponent } from './rcp-chest-compression/rcp-chest-compression.component';
+import { RcpDrugsComponent } from './rcp-drugs/rcp-drugs.component';
 import { AwesomeTableComponent } from './shared/awesome-table/awesome-table.component';
 import { CardMedicineDosageComponent } from './shared/card-medicine-dosage/card-medicine-dosage.component';
 import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianest-item-group.component';
@@ -36,6 +37,7 @@ import { UnianestItemGroupComponent } from './shared/unianest-item-group/unianes
     CardMedicineDosageComponent,
     PdfViewerComponent,
     RcpChestCompressionComponent,
+    RcpDrugsComponent,
   ],
   imports: [
     BrowserModule,

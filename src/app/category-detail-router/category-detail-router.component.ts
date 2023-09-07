@@ -34,7 +34,14 @@ import {
     <ion-content color="light">
       <ng-container *ngIf="hasCustomTemplate(); else genericTemplate">
         <!-- BEGIN CUSTOM TEMPLATES-->
-        <app-rcp-chest-compression></app-rcp-chest-compression>
+        <ng-container [ngSwitch]="name">
+          <ng-container *ngSwitchCase="'Drogas'">
+            <app-rcp-drugs></app-rcp-drugs>
+          </ng-container>
+          <ng-container *ngSwitchDefault
+            ><app-rcp-chest-compression></app-rcp-chest-compression
+          ></ng-container>
+        </ng-container>
         <!-- END CUSTOM TEMPLATE-->
       </ng-container>
       <ng-template #genericTemplate>
