@@ -54,7 +54,7 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
         value: 'Hipnóticos',
         items: ['Hipnóticos'],
       },
-      { id: 9, value: 'Opióides', items: [] },
+      { id: 9, value: 'Opióides', items: ['Opióides'] },
       {
         id: 10,
         value: 'Bloqueadores Neuromusculares',
@@ -258,6 +258,21 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     footnotes: [],
     metadata: {
       unit: 'kg',
+      method: 'replace',
+      column: 'Dose',
+    },
+  },
+  {
+    id: 'Opióides',
+    datatable: [
+      ['Droga', 'Dose'],
+      ['Fentanil', '1mcg/kg a 5mcg/kg'],
+      ['Alfentanil', '10mcg/kg a 50mcg/kg'],
+      ['Sufentanil', '0,1mcg/kg a 0,5mcg/kg']
+    ],
+    footnotes: [],
+    metadata: {
+      unit: 'mcg',
       method: 'replace',
       column: 'Dose',
     },
