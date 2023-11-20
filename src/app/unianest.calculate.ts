@@ -66,13 +66,20 @@ const baseAge = (values: string[]) => {
   return values[1];
 };
 
-const baseWeightMultiply = (weight: number, values: string[], unit = 'mg') => {
+const extractDoseLabel = (value: string) => {
+  if(value.includes('mcg'))
+    return 'mcg'
+  return 'mg'
+}
+
+const baseWeightMultiply = (weight: number, values: string[], unit?: string) => {
   const v = values[1];
   const delimiter = getDelimiter(v);
   const items = v.split(` ${delimiter} `);
 
   return items
     .map((v) => {
+      unit ??= extractDoseLabel(v)
       const n = v.match(/\d+/g);
       const parsed = Number(n?.join('.')) * weight;
       return Number.isInteger(parsed)

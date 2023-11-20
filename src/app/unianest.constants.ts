@@ -69,7 +69,7 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
       { id: 13, value: 'Antibióticos', items: ['Antibióticos'] },
       { id: 14, value: 'Analgésicos', items: ['Analgésicos'] },
       { id: 15, value: 'Antieméticos', items: ['Antieméticos'] },
-      { id: 16, value: 'Drogas Vasoativas', items: [] },
+      { id: 16, value: 'Drogas Vasoativas', items: ['Drogas Vasoativas'] },
       { id: 17, value: 'Outros', items: ['Outros'] },
     ],
   },
@@ -194,6 +194,23 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     metadata: {
       unit: 'kg',
       method: 'custom',
+      column: 'Dose',
+    },
+  },
+  {
+    id: 'Drogas Vasoativas',
+    datatable: [
+      ['Droga', 'Dose'],
+      ['Adrenalina', '0,1mcg/kg a 1mcg/kg'],
+      ['Dobutamina', '2mcg/kg a 20mcg/kg'],
+      ['Noradrenalina', '0,1mcg/kg a 2mcg/kg'],
+      ['Nitroprussiato', '0,3mcg/kg a 1mcg/kg'],
+    ],
+    footnotes: [
+    ],
+    metadata: {
+      unit: 'mcg',
+      method: 'replace',
       column: 'Dose',
     },
   },
