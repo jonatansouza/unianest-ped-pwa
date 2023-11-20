@@ -42,6 +42,18 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
   {
     id: 5,
     value: 'Reposição Volêmica',
+    subCategories: [
+      {
+        id: 25,
+        value: 'Cristalóides',
+        items: ['Cristalóides']
+      },
+      {
+        id: 26,
+        value: 'Hemoderivados',
+        items: ['Hemoderivados']
+      }
+    ],
     icon: 'repo.png',
   },
   {
