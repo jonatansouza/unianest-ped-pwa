@@ -46,13 +46,13 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
       {
         id: 25,
         value: 'Cristalóides',
-        items: ['Cristalóides']
+        items: ['Cristalóides'],
       },
       {
         id: 26,
         value: 'Hemoderivados',
-        items: ['Hemoderivados']
-      }
+        items: ['Hemoderivados'],
+      },
     ],
     icon: 'repo.png',
   },
@@ -120,6 +120,7 @@ export const UNIANEST_CATEGORIES: IUnianestCategory[] = [
   {
     id: 3,
     value: 'Sinais Vitais',
+    items: ['Sinais Vitais'],
     icon: 'heart.png',
   },
 ];
@@ -151,7 +152,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['2 anos', '4,5', '13,5', '2'],
       ['4 anos', '5,0', '14', '2'],
       ['6 anos', '5,5', '15', '2/3'],
-      ['10 anos', '6,5', '17', '3/4'],
+      ['10 anos', '6,5', '17', '3'],
       ['12 anos', '6,5/7,0', '18', '4'],
     ],
     footnotes: ['* Posição do TOT no lábio superior'],
@@ -166,13 +167,13 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     id: 'Máscara Laríngea',
     datatable: [
       ['Peso (kg)', 'Tamanho', 'Volume Cuff'],
-      ['<5', '1', '4ml'],
-      ['>=5 e <10', '1,5', '7ml'],
-      ['>=10 e <20', '2', '10 ml'],
-      ['>=20 e <30', '2,5', '14 ml'],
-      ['>=30 e <50', '3', '20 ml'],
-      ['>=50 e <70', '4', '30 ml'],
-      ['>=70', '5', '40 ml'],
+      ['< 5kg', '1', '4ml'],
+      ['5-10kg', '1,5', '7ml'],
+      ['10-20kg', '2', '10 ml'],
+      ['20-30kg', '2,5', '14 ml'],
+      ['30-50kg', '3', '20 ml'],
+      ['50-70kg', '4', '30 ml'],
+      ['>70kg', '5', '40 ml'],
     ],
     footnotes: [
       '- As medidas aqui indicadas são aproximadas, considerando crianças eutróficas. ',
@@ -218,8 +219,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Noradrenalina', '0,1mcg/kg a 2mcg/kg'],
       ['Nitroprussiato', '0,3mcg/kg a 1mcg/kg'],
     ],
-    footnotes: [
-    ],
+    footnotes: [],
     metadata: {
       unit: 'mcg',
       method: 'replace',
@@ -235,7 +235,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Droperidol', '0,05mg/kg'],
     ],
     footnotes: [
-      '- A dose máxima de Droperidol é 1,25mg. Não sei como colocar isso na fórmula.',
+      '- A dose máxima de Droperidol é 1,25mg.',
       '- mg/kg quantidade de mg por quilo corporal da criança',
     ],
     metadata: {
@@ -282,7 +282,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Propofol', '2mg/kg a 3mg/kg'],
       ['Ketamina', '1mg/kg a 2mg/kg'],
       ['Etomidato', '0,2mg/kg a 0,3mg/kg'],
-      ['Midazilolam', '0,1mg/kg a 0,4mg/kg'],
+      ['Midazolam', '0,1mg/kg a 0,4mg/kg'],
     ],
     footnotes: [],
     metadata: {
@@ -297,7 +297,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       ['Droga', 'Dose'],
       ['Fentanil', '1mcg/kg a 5mcg/kg'],
       ['Alfentanil', '10mcg/kg a 50mcg/kg'],
-      ['Sufentanil', '0,1mcg/kg a 0,5mcg/kg']
+      ['Sufentanil', '0,1mcg/kg a 0,5mcg/kg'],
     ],
     footnotes: [],
     metadata: {
@@ -427,7 +427,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     datatable: [
       ['Droga', 'Dose'],
       ['Paracetamol (P<10kg)', '7,5mg/kg'],
-      ['Paracetamol (P>=,10kg)', '15mg/kg'],
+      ['Paracetamol (P>=10kg)', '15mg/kg'],
       ['Dipirona', '30mg/kg a 50mg/kg'],
       ['Cetorolaco', '0,5mg/kg'],
       ['Tramadol', '1mg/kg a 2mg/kg'],
@@ -470,6 +470,71 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       unit: 'kg',
       method: 'custom',
       column: 'Carga',
+    },
+  },
+  {
+    id: 'Cristalóides',
+    datatable: [
+      ['Peso (kg)', 'Necessidade<br/>hídrica horario'],
+      ['<10kg', '4ml/kg'],
+      ['10-20kg', '40ml + 2 ml/kg acima de 10kg'],
+      ['>20kg', '60ml + 1 ml/kg acima de 20kg'],
+    ],
+    footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Dose',
+      isInverse: true,
+    },
+  },
+  {
+    id: 'Hemoderivados',
+    datatable: [
+      ['Categoria', 'Dose', 'Efeito'],
+      ['Hemácias', '10 a 15 ml/kg', ' ⬆️ Hb em 2 - 3 g/dl'],
+      ['Plaquetas', '5 a 10 ml/kg', ' ⬆️ Plaquetas de 50-100.000'],
+      ['Plasma', '10 a 20 ml/kg', ' ⬆️ Fat Coagulação 20-30%'],
+      ['Crioprecipitado', '0,1 a 0,2 U/kg', ' ⬆️ Fibrinogênio 60 - 100 mg/dl'],
+    ],
+    footnotes: [],
+    metadata: {
+      unit: 'kg',
+      method: 'custom',
+      column: 'Dose',
+    },
+  },
+  {
+    id: 'Sinais Vitais',
+    datatable: [
+      [
+        'Idade',
+        'FC (acordado)',
+        'FC (dormindo)',
+        'Psist',
+        'Pdiast',
+        'Hipotensão<br/>(Psist)',
+      ],
+      ['< 1 mês', '85-190', '80-160', '60-75', '30-45', '<60'],
+      ['1 a 12 meses', '85-190', '80-160', '70-105', '35-55', '<70'],
+      ['1 a 2 anos', '100-190', '75-160', '85-105', '40-60', '<72'],
+      ['2 a 3 anos', '100-140', '60-90', '85-105', '40-65', '<74'],
+      [
+        '3 a 10 anos',
+        '60-140',
+        '60-90',
+        '95-115',
+        '55-75',
+        '<70 + (idade x 2)',
+      ],
+      ['> 10 anos', '60-100', '50-90', '110-130', '65-85', '<90'],
+    ],
+    footnotes: [],
+    metadata: {
+      unit: 'age',
+      method: 'custom',
+      column: 'Dose',
+      isInverse: true,
     },
   },
 ];

@@ -117,6 +117,9 @@ const dosageSwitch = (
   if (key === 'Desfibrilação' || key === 'Cardioversão') {
     return choques(weight, values);
   }
+  if (key === 'Hemoderivados') {
+    return hemoderivados(weight, values);
+  }
 
   return '';
 };
@@ -221,4 +224,19 @@ const choques = (weight: number, params: string[]) => {
   if (params[1].includes('>'))
     return '> ' + baseWeightMultiply(weight, params, 'J');
   return baseWeightMultiply(weight, params, 'J');
+};
+
+const hemoderivados = (weight: number, params: string[]) => {
+  const [_, d, e] = params;
+  const values = (d.match(/[-+]?\d*[,\.]?\d+|\d+/g) || [])
+                  .map(e => e.replace(',', '.'))
+                  .map(e => Number(e) * weight)
+                  .map(num => 
+                    Number.isInteger(num) ? num :
+                    (Math.round(num * 100) / 100).toFixed(2)                    
+                  ).map(num => `${num}`.replace('.', ','));
+  const unit = d.includes('ml') ? 'ml' : 'U'
+  const dose = `<p><b>Dose</b>: ${values[0]} a ${values[1]}${unit}</p>`; 
+  const efeito = `<p><b>Efeito</b>: ${e}</p>`;
+  return dose + efeito; 
 };
