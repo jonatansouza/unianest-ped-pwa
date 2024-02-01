@@ -1,8 +1,8 @@
 {
-  "name": "app",
-  "short_name": "app",
-  "theme_color": "#1976d2",
-  "background_color": "#fafafa",
+  "name": "Unianest PED",
+  "short_name": "unianest-ped",
+  "background_color": "rgba(1, 64, 105, 0.5)",
+  "theme_color": "rgba(1, 64, 105, 0.5)",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
