@@ -259,14 +259,17 @@ const cristaloides = (weight: number) => {
   console.log(weight)
   const dosage = 'ml';
   let value = 0;
-  if(weight < 10) {
+  
+  if(weight <= 10) {
     value = 4 * Number(weight)
   }
-  if( weight >= 10 && weight < 20) {
-    value = 40 + (2 * Number(weight))
+
+  if( weight > 10 && weight <= 20) {
+    value = 40 + (2 * (Number(weight) - 10))
   } 
+
   if( weight > 20) {
-    value = 60 + (1 * Number(weight))
+    value = 60 + (1 * (Number(weight) - 20))
   }
   
   return value+ ' ' + dosage
