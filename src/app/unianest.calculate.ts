@@ -23,10 +23,14 @@ export const getDosage = (
 export const getInverse = (
   params: any[],
   item: IUnianestItems | undefined,
-  weight: number
+  weight: number,
+  age: number
 ) => {
   if (item?.id === 'Cristalóides') {
     return cristaloides(weight);
+  }
+  if (item?.id === 'Sinais Vitais') {
+    return sinaisVitais(age, params);
   }
   return params[1] || '-';
 };
@@ -58,7 +62,7 @@ const filterInverseMatrixAge = (value: number) => (e: string[]) => {
   if (values?.length === 1 && value <= Number(values[0])) {
     return true;
   }
-  if (value >= values[0] && value < values[1]) {
+  if (value > values[0] && value <= values[1]) {
     return true;
   }
   return false;
@@ -133,6 +137,9 @@ const dosageSwitch = (
   }
   if (key === 'Hemoderivados') {
     return hemoderivados(weight, values);
+  }
+  if (key === 'Drogas Vasoativas') {
+    return drogasVasoativas(weight, values);
   }
 
   return '';
@@ -256,7 +263,6 @@ const hemoderivados = (weight: number, params: string[]) => {
 };
 
 const cristaloides = (weight: number) => {
-  console.log(weight)
   const dosage = 'ml';
   let value = 0;
   
@@ -274,3 +280,12 @@ const cristaloides = (weight: number) => {
   
   return value+ ' ' + dosage
 };
+
+const drogasVasoativas = (weight: number, params: string[]) =>{
+  return baseWeightMultiply(weight, params, 'mcg') + ' por minuto';
+}
+
+const sinaisVitais = (age: number, params: string[]) => {
+  const except = 70 + ((age/12) * 2)
+  return params[1].replace('<70 + (idade x 2)', '<' + except);
+}

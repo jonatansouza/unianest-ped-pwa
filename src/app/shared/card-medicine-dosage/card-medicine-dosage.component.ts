@@ -50,7 +50,7 @@ export class CardMedicineDosageComponent {
 
   calculate(params: string[]) {
     var { age, weight } = this.service;
-    if (this.item?.metadata?.isInverse) return getInverse(params, this.item, weight)
+    if (this.item?.metadata?.isInverse) return getInverse(params, this.item, weight, age)
     return getDosage(age, weight, this.item!, params);
   }
 

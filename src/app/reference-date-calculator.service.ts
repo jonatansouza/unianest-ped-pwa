@@ -6,12 +6,12 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 })
 export class ReferenceDateCalculatorService {
   referenceForm = new FormGroup({
-    ageModel: new FormControl('', [
+    ageModel: new FormControl('10', [
       Validators.required,
       Validators.pattern('^[0-9]*$'),
       Validators.min(0),
     ]),
-    weightModel: new FormControl('', [
+    weightModel: new FormControl('10', [
       Validators.required,
       Validators.pattern('^[0-9]*$'),
       Validators.min(0),

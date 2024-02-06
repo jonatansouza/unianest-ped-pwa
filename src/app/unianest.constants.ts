@@ -213,7 +213,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
   {
     id: 'Drogas Vasoativas',
     datatable: [
-      ['Droga', 'Dose'],
+      ['Droga', 'Dose por minuto'],
       ['Adrenalina', '0,1mcg/kg a 1mcg/kg'],
       ['Dobutamina', '2mcg/kg a 20mcg/kg'],
       ['Noradrenalina', '0,1mcg/kg a 2mcg/kg'],
@@ -222,7 +222,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     footnotes: [],
     metadata: {
       unit: 'mcg',
-      method: 'replace',
+      method: 'custom',
       column: 'Dose',
     },
   },
