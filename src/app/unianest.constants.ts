@@ -202,7 +202,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
       '<b>Cefazolina:</b> Não exceder a dose de 2g (2000mg) na dose inicial e não exceder 1g (1000mg) na dose adicional.',
       '<b>Amoxicilina + Clavulanato:</b> Não exceder a dose de 1g (1000mg) na dose inicial ou na dose adicional.',
       '<b>Clindamicina</b> Não exceder a dose de 900mg.',
-      '<b>Metronidazol</b> Não exceder a dose de 500mg.',
+      '<b>Metronidazol</b> Não exceder a dose de 500mg. Não exceder a vazão de 5ml/min.',
     ],
     metadata: {
       unit: 'kg',
@@ -475,7 +475,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
   {
     id: 'Cristalóides',
     datatable: [
-      ['Peso (kg)', 'Necessidade<br/>hídrica horario'],
+      ['Peso (kg)', 'Necessidade<br/> hídrica horária'],
       ['<10kg', '4ml/kg'],
       ['10-20kg', '40ml + 2 ml/kg acima de 10kg'],
       ['>20kg', '60ml + 1 ml/kg acima de 20kg'],

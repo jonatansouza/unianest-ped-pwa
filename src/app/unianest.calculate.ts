@@ -17,6 +17,20 @@ export const getDosage = (
   return baseWeightMultiply(weight, values);
 };
 
+/*
+ * DOSAGE inverse FUNCTIONS INIT
+ */
+export const getInverse = (
+  params: any[],
+  item: IUnianestItems | undefined,
+  weight: number
+) => {
+  if (item?.id === 'Cristalóides') {
+    return cristaloides(weight);
+  }
+  return params[1] || '-';
+};
+
 export const inverseMatrixAndFilter = (
   value: number,
   unit: 'age' | 'weight',
@@ -239,4 +253,21 @@ const hemoderivados = (weight: number, params: string[]) => {
   const dose = `<p><b>Dose</b>: ${values[0]} a ${values[1]}${unit}</p>`; 
   const efeito = `<p><b>Efeito</b>: ${e}</p>`;
   return dose + efeito; 
+};
+
+const cristaloides = (weight: number) => {
+  console.log(weight)
+  const dosage = 'ml';
+  let value = 0;
+  if(weight < 10) {
+    value = 4 * Number(weight)
+  }
+  if( weight >= 10 && weight < 20) {
+    value = 40 + (2 * Number(weight))
+  } 
+  if( weight > 20) {
+    value = 60 + (1 * Number(weight))
+  }
+  
+  return value+ ' ' + dosage
 };
