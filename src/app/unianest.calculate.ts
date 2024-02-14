@@ -80,24 +80,29 @@ const filterInverseMatrixWeight = (value: number) => (e: string[]) => {
   return false;
 };
 
+const toPrint = (value: number) => `${value}`.replace('.', ',');
+
 const baseAge = (values: string[]) => {
   return values[1];
 };
 
 const extractDoseLabel = (value: string) => {
-  if(value.includes('mcg'))
-    return 'mcg'
-  return 'mg'
-}
+  if (value.includes('mcg')) return 'mcg';
+  return 'mg';
+};
 
-const baseWeightMultiply = (weight: number, values: string[], unit?: string) => {
+const baseWeightMultiply = (
+  weight: number,
+  values: string[],
+  unit?: string
+) => {
   const v = values[1];
   const delimiter = getDelimiter(v);
   const items = v.split(` ${delimiter} `);
 
   return items
     .map((v) => {
-      unit ??= extractDoseLabel(v)
+      unit ??= extractDoseLabel(v);
       const n = v.match(/\d+/g);
       const parsed = Number(n?.join('.')) * weight;
       return Number.isInteger(parsed)
@@ -141,6 +146,12 @@ const dosageSwitch = (
   if (key === 'Drogas Vasoativas') {
     return drogasVasoativas(weight, values);
   }
+  if (key === 'Antieméticos') {
+    return antiemeticos(weight, values);
+  }
+  if (key === 'Outros') {
+    return outros(weight, values);
+  }
 
   return '';
 };
@@ -169,11 +180,12 @@ const formatDose = (dose: number, measure: string) => {
 
 const anestesicosLocais = (weight: number, params: string[]): string => {
   const doses = params.slice(1);
-  const concentration = 'Concentração: ' + doses[0].replace('<br/>', ' ');
+  const concentration = 'Concentração de ' + doses[0].replace('<br/>', ' ');
   const doseWithout =
-    'Sem Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[1]), 'mg');
+    'Sem Vasoconstrictor até ' + formatDose(weightCalc(weight, doses[1]), 'mg');
   const doseWith =
-    'Com Vasoconstrictor: ' + formatDose(weightCalc(weight, doses[2]), 'mg');
+    params[0] === 'Ropivacaína' ? '' :
+    'Com Vasoconstrictor até ' + formatDose(weightCalc(weight, doses[2]), 'mg');
   return concentration + '<br/>' + doseWithout + '<br/>' + doseWith;
 };
 
@@ -216,6 +228,16 @@ const analgesicos = (weight: number, params: string[]): string => {
 };
 
 const preMedication = (weight: number, params: string[]) => {
+  const bounds: { [key: string]: number } = {
+    'Midazolam <sup>1</sup>': 20,
+    'Clonidina <sup>2</sup>': 200,
+    '<small>Dexmedetomidina</small> <sup>2</sup>': 200,
+  };
+
+  const [key] = params;
+
+  const bound = bounds[key];
+
   const doses = params.slice(1);
   const d0unit = doses[0].includes('mcg') ? 'mcg' : 'mg';
   const d1unit = doses[1].includes('mcg') ? 'mcg' : 'mg';
@@ -229,15 +251,25 @@ const preMedication = (weight: number, params: string[]) => {
     d1unit
   );
   const doseIntraMuscle = formatDose(weightCalc(weight, doses[2]), d2unit);
+
+  const oralNumber = Number(doseOral.match(/\d+/g)?.join('.'));
+  const IntraNumber = Number(doseIntraNose.match(/\d+/g)?.join('.'));
+
+  const doseOralStr =
+    toPrint(oralNumber > bound ? bound : oralNumber) + ' ' + d0unit;
+  const doseIntraNoseStr =
+    toPrint(IntraNumber > bound ? bound : IntraNumber) + ' ' + d1unit;
+  const doseIntraMuscleStr = doseIntraMuscle;
+
   return (
     'Oral: ' +
-    doseOral +
+    doseOralStr +
     '<br/>' +
     'Intranasal: ' +
-    doseIntraNose +
+    doseIntraNoseStr +
     '<br/>' +
     'Intramuscular: ' +
-    doseIntraMuscle
+    doseIntraMuscleStr
   );
 };
 
@@ -250,42 +282,73 @@ const choques = (weight: number, params: string[]) => {
 const hemoderivados = (weight: number, params: string[]) => {
   const [_, d, e] = params;
   const values = (d.match(/[-+]?\d*[,\.]?\d+|\d+/g) || [])
-                  .map(e => e.replace(',', '.'))
-                  .map(e => Number(e) * weight)
-                  .map(num => 
-                    Number.isInteger(num) ? num :
-                    (Math.round(num * 100) / 100).toFixed(2)                    
-                  ).map(num => `${num}`.replace('.', ','));
-  const unit = d.includes('ml') ? 'ml' : 'U'
-  const dose = `<p><b>Dose</b>: ${values[0]} a ${values[1]}${unit}</p>`; 
+    .map((e) => e.replace(',', '.'))
+    .map((e) => Number(e) * weight)
+    .map((num) =>
+      Number.isInteger(num) ? num : (Math.round(num * 100) / 100).toFixed(2)
+    )
+    .map((num) => `${num}`.replace('.', ','));
+  const unit = d.includes('ml') ? 'ml' : 'U';
+  const dose = `<p><b>Dose</b>: ${values[0]} a ${values[1]}${unit}</p>`;
   const efeito = `<p><b>Efeito</b>: ${e}</p>`;
-  return dose + efeito; 
+  return dose + efeito;
 };
 
 const cristaloides = (weight: number) => {
   const dosage = 'ml';
   let value = 0;
-  
-  if(weight <= 10) {
-    value = 4 * Number(weight)
+
+  if (weight <= 10) {
+    value = 4 * Number(weight);
   }
 
-  if( weight > 10 && weight <= 20) {
-    value = 40 + (2 * (Number(weight) - 10))
-  } 
-
-  if( weight > 20) {
-    value = 60 + (1 * (Number(weight) - 20))
+  if (weight > 10 && weight <= 20) {
+    value = 40 + 2 * (Number(weight) - 10);
   }
-  
-  return value+ ' ' + dosage
+
+  if (weight > 20) {
+    value = 60 + 1 * (Number(weight) - 20);
+  }
+
+  return value + ' ' + dosage;
 };
 
-const drogasVasoativas = (weight: number, params: string[]) =>{
+const drogasVasoativas = (weight: number, params: string[]) => {
   return baseWeightMultiply(weight, params, 'mcg') + ' por minuto';
-}
+};
 
 const sinaisVitais = (age: number, params: string[]) => {
-  const except = 70 + ((age/12) * 2)
+  const except = 70 + (age / 12) * 2;
   return params[1].replace('<70 + (idade x 2)', '<' + except);
-}
+};
+
+const antiemeticos = (weight: number, params: string[]) => {
+  const bounds: { [key: string]: number } = {
+    Dexametasona: 10,
+    Ondasetrona: 8,
+    Droperidol: 1.25,
+  };
+  const [key, value] = params;
+  const result = baseWeightMultiply(weight, params, 'mg');
+  const n = result.match(/\d+/g);
+  const parsed = Number(n?.join('.'));
+  const bound = '' + (parsed > bounds[key] ? bounds[key] : parsed);
+  return `${bound.replace('.', ',')} mg`;
+};
+
+const outros = (weight: number, params: string[]) => {
+  const bounds: { [key: string]: number } = {
+    'Flumazenil <sup>1</sup>': 1,
+    'Sulfato Magnésio <sup>3</sup>': 2000,
+  };
+
+  const [key] = params;
+  const bound = bounds[key];
+  const preResult = baseWeightMultiply(weight, params);
+  if (!bound) {
+    return preResult;
+  }
+  const dose = Number(preResult.match(/\d+/g)?.join('.'));
+
+  return toPrint(dose > bound ? bound : dose) + ' mg';
+};

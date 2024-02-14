@@ -240,7 +240,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     ],
     metadata: {
       unit: 'kg',
-      method: 'replace',
+      method: 'custom',
       column: 'Dose',
     },
   },
@@ -389,7 +389,7 @@ export const UNIANEST_ITEMS: IUnianestItems[] = [
     ],
     metadata: {
       unit: 'kg',
-      method: 'replace',
+      method: 'custom',
       column: 'Dose',
     },
   },

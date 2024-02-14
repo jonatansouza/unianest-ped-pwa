@@ -59,6 +59,9 @@ export class CardMedicineDosageComponent {
       .replace('(P>=,10kg)', '')
       .replace('<small>', '')
       .replace('</small>', '')
+      .replace('<sup>1</sup>', '')
+      .replace('<sup>2</sup>', '')
+      .replace('<sup>3</sup>', '')
       .replace('<br/>', '');
   }
 }
