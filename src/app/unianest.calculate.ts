@@ -48,6 +48,10 @@ export const inverseMatrixAndFilter = (
 
   let lines = datatable.find(filter);
 
+  if(unit === 'age' && value === 0) {
+    lines = datatable[1]
+  }
+
   if (!lines) lines = datatable[datatable.length - 1];
 
   return drugs.map((e, idx) => [e, lines![idx + 1]]);

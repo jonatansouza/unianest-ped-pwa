@@ -40,6 +40,8 @@ export class ReferenceDateCalculatorService {
   }
 
   get ageStr() {
+    if(this.age === 0) return 'RN';
+
     if (!this.age) return '';
 
     if (this.age >= 12 && this.age <= 23) return '1 ano';
