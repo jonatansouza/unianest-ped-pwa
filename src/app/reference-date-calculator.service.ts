@@ -40,7 +40,7 @@ export class ReferenceDateCalculatorService {
   }
 
   get ageStr() {
-    if(this.age === 0) return 'RN';
+    if(this.referenceForm.touched && this.age !== undefined && this.age === 0) return 'RN';
 
     if (!this.age) return '';
 

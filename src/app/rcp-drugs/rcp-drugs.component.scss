@@ -1,3 +1,35 @@
+.card-medicine-dosage-header {
+  display: flex;
+  flex-direction: column;
+  .card-medicine-dosage-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  div {
+    display: flex;
+    font-size: 0.8rem;
+  }
+  margin-bottom: 18px;
+}
+.card-medicine-dosage-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  div {
+    display: flex;
+    flex-direction: column;
+    .card-medicine-dosage-content-label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--ion-color-primary);
+    }
+    .card-medicine-dosage-content-value {
+      font-size: 0.9rem;
+      line-height: 1rem;
+    }
+  }
+}
+
 .drug-table {
   margin: 8px;
   display: flex;

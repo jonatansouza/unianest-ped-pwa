@@ -1,4 +1,26 @@
 <app-data-show></app-data-show>
+<ion-card *ngIf="presentCard">
+  <ion-card-content>
+    <div class="card-medicine-dosage-header">
+      <span class="card-medicine-dosage-title" style="color: gray">
+        <small> Parâmetros para criança</small></span
+      >
+      <div style="font-weight: bold; color: var(--ion-color-danger)">
+        Idade: {{ age }}, Peso: {{ weight }}
+      </div>
+    </div>
+    <div class="card-medicine-dosage-content">
+      <div>
+        <span class="card-medicine-dosage-content-label">Atropina</span>
+        <span class="card-medicine-dosage-content-value"> {{atropina}}</span>
+      </div>
+      <div>
+        <span class="card-medicine-dosage-content-label"> Epinefrina </span>
+        <span class="card-medicine-dosage-content-value"> {{epinefrina}} </span>
+      </div>
+    </div>
+  </ion-card-content>
+</ion-card>
 <div style="overflow-x: scroll">
   <div class="drug-table" style="margin-top: 26px">
     <div class="column-drugs">
@@ -16,7 +38,7 @@
     </div>
     <div class="column-indications">
       <span class="s1 t">Indicação</span>
-      <span class="s2" style="justify-content: space-around;">
+      <span class="s2" style="justify-content: space-around">
         <span>Taquicardia</span>
         <span>Supraventricular</span>
       </span>
@@ -41,9 +63,9 @@
       <span class="s1">IT: 0,1mg/kg (MAX.: 2,5mg/dose)</span>
       <span class="s1">IV: 1mg/kg (MAX.: 100mg)</span>
       <span class="s1">IT: 2-3mg/kg (MAX.: 100mg)</span>
-      <span class="s2" style="justify-content: space-around;">
-          <span>20-50mg/kg em 10-15 min</span>
-          <span>(Max.: 2g)</span>
+      <span class="s2" style="justify-content: space-around">
+        <span>20-50mg/kg em 10-15 min</span>
+        <span>(Max.: 2g)</span>
       </span>
       <span class="s1">15mg/kg em 30-60 min</span>
       <span class="s1" style="border-bottom-right-radius: 8px"

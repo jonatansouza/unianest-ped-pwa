@@ -16,4 +16,25 @@ export class RcpDrugsComponent {
   get age() {
     return this.service.ageLabel;
   }
+
+  get epinefrina() {
+    const max = 1;
+    const dose = 0.01;
+    const calculated = dose * this.service.weight;
+    const result = calculated > max ? max : calculated;
+    return  (result + 'mg').replace('.', ',')
+  }
+
+  get atropina() {
+    const max = 0.5;
+    const dose = 0.2;
+    const calculated = dose * this.service.weight;
+    const result = calculated > max ? max : calculated;
+    return  (result + 'mg').replace('.', ',')
+  }
+
+  get presentCard() {
+    console.log(this.service.weight)
+    return this.service.weight > 0;
+  }
 }
