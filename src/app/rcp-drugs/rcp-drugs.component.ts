@@ -27,7 +27,7 @@ export class RcpDrugsComponent {
 
   get atropina() {
     const max = 0.5;
-    const dose = 0.2;
+    const dose = 0.02;
     const calculated = dose * this.service.weight;
     const result = calculated > max ? max : calculated;
     return  (result + 'mg').replace('.', ',')
