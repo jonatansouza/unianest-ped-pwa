@@ -1,6 +1,6 @@
 {
-  "name": "Unianest PED",
-  "short_name": "unianest-ped",
+  "name": "Uni Anest Ped",
+  "short_name": "UniAnestPed",
   "background_color": "rgba(1, 64, 105, 0.5)",
   "theme_color": "rgba(1, 64, 105, 0.5)",
   "display": "standalone",
