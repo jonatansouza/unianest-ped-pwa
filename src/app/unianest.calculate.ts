@@ -240,6 +240,19 @@ const preMedication = (weight: number, params: string[]) => {
 
   const [key] = params;
 
+  if(key === 'Ketamina'){
+    return (
+      'Oral: ' +
+      baseWeightMultiply(weight, params.slice(0)) +
+      '<br/>' +
+      'Intranasal: ' +
+      baseWeightMultiply(weight, params.slice(1)) +
+      '<br/>' +
+      'Intramuscular: ' +
+      baseWeightMultiply(weight, params.slice(2))
+    );
+  }
+
   const bound = bounds[key];
 
   const doses = params.slice(1);
